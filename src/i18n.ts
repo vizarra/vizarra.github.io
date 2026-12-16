@@ -75,10 +75,18 @@ export const skills: { group: Record<Lang, string>; items: Record<Lang, string[]
   {
     group: { es: 'Backend', en: 'Backend' },
     items: {
-      es: ['Node.js', 'Express', 'Rust', 'Python', 'APIs REST', 'Server-Sent Events'],
-      en: ['Node.js', 'Express', 'Rust', 'Python', 'REST APIs', 'Server-Sent Events'],
+      es: ['Node.js', 'NestJS', 'Express', 'Rust', 'Python', 'APIs REST', 'OpenAPI', 'Server-Sent Events'],
+      en: ['Node.js', 'NestJS', 'Express', 'Rust', 'Python', 'REST APIs', 'OpenAPI', 'Server-Sent Events'],
     },
-    projects: ['cv-tailor-bot', 'monitor-uso-claude', 'lol-worlds-predictor'],
+    projects: ['horapp', 'cv-tailor-bot', 'monitor-uso-claude', 'lol-worlds-predictor'],
+  },
+  {
+    group: { es: 'Bases de datos', en: 'Databases' },
+    items: {
+      es: ['PostgreSQL', 'Row-Level Security', 'Prisma', 'Migraciones SQL'],
+      en: ['PostgreSQL', 'Row-Level Security', 'Prisma', 'SQL migrations'],
+    },
+    projects: ['horapp'],
   },
   {
     group: { es: 'Datos y modelos', en: 'Data and models' },
@@ -104,9 +112,9 @@ export const skills: { group: Record<Lang, string>; items: Record<Lang, string[]
   {
     group: { es: 'Calidad y entrega', en: 'Quality and delivery' },
     items: {
-      es: ['pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'GitHub Actions', 'Releases multiplataforma'],
-      en: ['pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'GitHub Actions', 'Cross-platform releases'],
+      es: ['Jest', 'pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'Docker Compose', 'GitHub Actions', 'Releases multiplataforma'],
+      en: ['Jest', 'pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'Docker Compose', 'GitHub Actions', 'Cross-platform releases'],
     },
-    projects: ['lol-worlds-predictor', 'cv-tailor-bot', 'monitor-uso-claude'],
+    projects: ['horapp', 'lol-worlds-predictor', 'cv-tailor-bot', 'monitor-uso-claude'],
   },
 ];
