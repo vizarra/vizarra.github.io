@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Frame from './Frame.astro';
 import CvTailorDiagram from './CvTailorDiagram.astro';
 import { ui, homePath, projectPath, type Lang } from '../i18n';
 
@@ -14,67 +14,99 @@ const d = project.data;
 const c = d[lang];
 const t = ui[lang];
 const other: Lang = lang === 'es' ? 'en' : 'es';
+const cover = lang === 'en' && d.coverEn ? d.coverEn : d.cover;
+const sola = d.gallery.length === 1; // una sola captura ocupa todo el ancho
 ---
 <Base lang={lang} title={d.title} description={c.tagline} altPath={projectPath(other, project.id)}>
-  <p><a href={`${homePath(lang)}#proyectos`}>{t.back}</a></p>
   <article class="project">
+    <p class="back"><a href={`${homePath(lang)}#proyectos`}>{t.back}</a></p>
     <header class="project-head">
-      <h1>{d.title}</h1>
-      {d.private && <span class="badge">{t.privateCode}</span>}
+      <div class="row-head">
+        <h1>{d.title}</h1>
+        {d.private && <span class="badge">{t.privateCode}</span>}
+      </div>
+      <p class="pitch">{c.tagline}</p>
+      <ul class="tags" aria-label={t.stack}>{d.stack.map((s) => <li>{s}</li>)}</ul>
+      {(d.repo || d.release || d.demo) && (
+        <ul class="actions">
+          {d.repo && <li><a class="btn btn-primary" href={d.repo}>{t.repoLong}</a></li>}
+          {d.release && <li><a class="btn" href={d.release.url}>Release {d.release.label}</a></li>}
+          {d.demo && <li><a class="btn" href={d.demo}>Demo</a></li>}
+        </ul>
+      )}
     </header>
-    <p class="lead">{c.tagline}</p>
-    <ul class="stack" aria-label={t.stack}>{d.stack.map((s) => <li>{s}</li>)}</ul>
-    <p class="links">
-      {d.repo && <a href={d.repo}>{t.repo}</a>}
-      {d.release && <a href={d.release.url}>Release {d.release.label}</a>}
-      {d.demo && <a href={d.demo}>Demo</a>}
-    </p>
 
-    <h2>{t.achievements}</h2>
-    <ul class="achievements">
-      {c.achievements.map((a) => (
-        <li>{a.text} <span class="source">({a.source})</span></li>
+    <dl class="figures figures--wide">
+      {c.highlights.map((h) => (
+        <div class="figure">
+          <dt>{h.label}</dt>
+          <dd class="mono">{h.value}</dd>
+        </div>
       ))}
-    </ul>
+    </dl>
 
-    {d.diagram === 'cv-tailor-bot' && (
-      <>
-        <h2>{t.architecture}</h2>
-        <CvTailorDiagram lang={lang} />
-      </>
-    )}
+    <div class="project-cover">
+      <Frame src={cover} alt={d.coverAlt[lang]} widths={[800, 1280, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" eager />
+    </div>
 
-    {c.decision && (
-      <>
-        <h2>{t.decision}: {c.decision.title}</h2>
-        {c.decision.body.map((p) => <p>{p}</p>)}
-      </>
-    )}
+    <div class="prose">
+      <h2>{t.achievements}</h2>
+      <ol class="results">
+        {c.achievements.map((a, i) => (
+          <li>{a.text} <a class="ref mono" href={`#medida-${i + 1}`} aria-label={`${t.howMeasured} (${i + 1})`}>[{i + 1}]</a></li>
+        ))}
+      </ol>
 
-    {c.limits.length > 0 && (
-      <>
-        <h2>{t.limits}</h2>
-        <ul>{c.limits.map((l) => <li>{l}</li>)}</ul>
-      </>
-    )}
+      {d.diagram === 'cv-tailor-bot' && (
+        <>
+          <h2>{t.architecture}</h2>
+          <CvTailorDiagram lang={lang} />
+        </>
+      )}
+
+      {c.decision && (
+        <>
+          <h2>{t.decision}: {c.decision.title}</h2>
+          {c.decision.body.map((p) => <p>{p}</p>)}
+        </>
+      )}
+
+      {c.limits.length > 0 && (
+        <>
+          <h2>{t.limits}</h2>
+          <ul>{c.limits.map((l) => <li>{l}</li>)}</ul>
+        </>
+      )}
+    </div>
 
     {d.gallery.length > 0 && (
-      <>
-        <h2>{t.gallery}</h2>
+      <section class="gallery-section" aria-labelledby="h-capturas">
+        <h2 id="h-capturas">{t.gallery}</h2>
         <div class="gallery">
           {d.gallery.map((g) => {
             const src = lang === 'en' && g.srcEn ? g.srcEn : g.src;
             return (
-            <figure>
-              <a href={src.src}>
-                <Image src={src} alt={g.alt[lang]} widths={[480, 960]} sizes="(min-width: 60rem) 30rem, 100vw" />
-              </a>
-              {g.caption && <figcaption>{g.caption[lang]}</figcaption>}
-            </figure>
+              <figure>
+                <Frame
+                  src={src}
+                  alt={g.alt[lang]}
+                  widths={sola ? [800, 1280, 1600] : [640, 960, 1280]}
+                  sizes={sola ? '(min-width: 72rem) 68rem, 100vw' : '(min-width: 48rem) 33rem, 100vw'}
+                  href={src.src}
+                />
+                {g.caption && <figcaption>{g.caption[lang]}</figcaption>}
+              </figure>
             );
           })}
         </div>
-      </>
+      </section>
     )}
+
+    <section class="measured" aria-labelledby="h-medida">
+      <h2 id="h-medida">{t.howMeasured}</h2>
+      <ol>
+        {c.achievements.map((a, i) => <li id={`medida-${i + 1}`}>{a.source}</li>)}
+      </ol>
+    </section>
   </article>
 </Base>

@@ -7,6 +7,13 @@ import { glob } from 'astro/loaders';
 const texto = z.object({ es: z.string(), en: z.string() });
 
 const idioma = z.object({
+  // Frase corta para la portada; tagline es la entradilla de la página del proyecto
+  summary: z.string(),
+  // 1 o 2 cifras destacadas en la portada (la fuente de cada una está en achievements)
+  highlights: z
+    .array(z.object({ value: z.string(), label: z.string() }))
+    .min(1)
+    .max(2),
   tagline: z.string(),
   // Cada logro lleva su fuente: "medido" (lo ejecutamos) o "contado"/documento
   achievements: z
@@ -29,11 +36,9 @@ const projects = defineCollection({
       demo: z.url().optional(),
       release: z.object({ label: z.string(), url: z.url() }).optional(),
       cover: image(),
-      // Versión inglesa de la portada, si la hay (por ejemplo, un gráfico con textos en inglés)
+      // Portada 16:10 compuesta sin recortes; versión inglesa si la hay (gráficos con texto)
       coverEn: image().optional(),
       coverAlt: texto,
-      // cover: recorta para llenar la tarjeta; contain: la muestra entera (gráficos anchos)
-      coverFit: z.enum(['cover', 'contain']).default('cover'),
       gallery: z
         .array(z.object({ src: image(), srcEn: image().optional(), alt: texto, caption: texto.optional() }))
         .default([]),

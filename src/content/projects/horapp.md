@@ -1,12 +1,12 @@
 ---
 order: 4
 title: horApp API
-stack: [TypeScript, NestJS, Fastify, PostgreSQL, Prisma, Docker, Jest]
+stack: [NestJS, PostgreSQL, Prisma, Docker, TypeScript, Fastify, Jest]
 repo: https://github.com/vizarra/horapp-api
-cover: ../../assets/horapp/reparto-portada.png
+cover: ../../assets/horapp/escaparate.png
 coverAlt:
-  es: Respuesta del reparto de carga en Swagger UI, con la traza de cada asignación (datos ficticios)
-  en: Load-allocation response in Swagger UI, with the trace of each assignment (fictitious data)
+  es: Respuesta del reparto de carga, con la ronda, el profesor y el motivo de cada asignación (datos ficticios)
+  en: Load-allocation response, with the round, the teacher and the reason for each assignment (fictitious data)
 gallery:
   - src: ../../assets/horapp/reparto.png
     alt:
@@ -21,6 +21,12 @@ gallery:
       es: Documentación OpenAPI de la API en Swagger UI
       en: OpenAPI documentation of the API in Swagger UI
 es:
+  summary: "API multi-tenant para el reparto docente de un instituto: PostgreSQL con Row-Level Security garantiza que cada centro solo ve sus datos."
+  highlights:
+    - value: "50"
+      label: "tests de integración del aislamiento entre centros con RLS"
+    - value: "1"
+      label: "comando para levantarlo todo: Postgres 17, migraciones y datos de demostración"
   tagline: API multi-tenant para preparar el reparto docente y el horario de un instituto. Cada centro solo ve sus datos, y eso lo garantiza PostgreSQL con Row-Level Security, no solo el código.
   achievements:
     - text: "50 tests de integración demuestran el aislamiento entre centros con RLS en 7 tablas: con el rol de la API, el centro A no lee, modifica, borra ni crea datos del centro B, y sin contexto de centro la consulta falla."
@@ -40,6 +46,12 @@ es:
     - Las reglas duras 6 a 9 (cobertura de horas, bloques de optativas, indisponibilidades y tipo de aula) no se comprueban todavía.
     - El alta de centros y usuarios no tiene control de acceso; sirve para desarrollo, no para un despliegue real.
 en:
+  summary: "Multi-tenant API for a secondary school's teaching-load allocation: PostgreSQL Row-Level Security makes sure each school only sees its own data."
+  highlights:
+    - value: "50"
+      label: "integration tests of the isolation between schools with RLS"
+    - value: "1"
+      label: "command to bring everything up: Postgres 17, migrations and demo data"
   tagline: Multi-tenant API for preparing a secondary school's teaching-load allocation and timetable. Each school only sees its own data, and PostgreSQL Row-Level Security enforces that, not just the code.
   achievements:
     - text: "50 integration tests prove the isolation between schools with RLS on 7 tables: with the API's role, school A cannot read, update, delete or create school B's data, and without a school context the query fails."

@@ -4,10 +4,10 @@ title: monitor-uso-claude
 stack: [Rust, Tauri 2, TypeScript, Vite, GitHub Actions]
 repo: https://github.com/vizarra/monitor-uso-claude
 release: { label: v0.2.0, url: https://github.com/vizarra/monitor-uso-claude/releases/tag/v0.2.0 }
-cover: ../../assets/monitor-uso-claude/ventana.png
+cover: ../../assets/monitor-uso-claude/escaparate.png
 coverAlt:
-  es: Ventana de detalle con la estimación de la ventana de 5 horas y de los últimos 7 días (datos ficticios)
-  en: Detail window with the estimate for the 5-hour window and the last 7 days (fictitious data)
+  es: Ventana de detalle, ajustes y mini-widget de la app (datos ficticios)
+  en: Detail window, settings and mini widget of the app (fictitious data)
 gallery:
   - src: ../../assets/monitor-uso-claude/ventana.png
     alt:
@@ -22,6 +22,12 @@ gallery:
       es: Mini-widget con el anillo al 64 % del presupuesto (datos ficticios)
       en: Mini widget with the ring at 64 % of the budget (fictitious data)
 es:
+  summary: "App de escritorio que estima tu uso de Claude Code a partir de sus registros locales, como porcentaje de un presupuesto que fijas tú."
+  highlights:
+    - value: "3"
+      label: "sistemas con instalador generado en CI: Windows, macOS y Linux"
+    - value: "0"
+      label: "conexiones de red sin Admin key: la estimación sale solo de los registros del propio equipo"
   tagline: App de bandeja para Windows, macOS y Linux que estima cuánto llevas usado de Claude Code a partir de sus registros locales, como porcentaje de un presupuesto que fijas tú.
   achievements:
     - text: 82 tests en verde, con clippy, rustfmt, tsc y el build limpios.
@@ -40,6 +46,12 @@ es:
     - Los instaladores no están firmados (solo las actualizaciones). macOS y Linux, experimentales.
     - Proyecto personal y no oficial, sin relación con Anthropic.
 en:
+  summary: "Desktop app that estimates your Claude Code usage from its local logs, as a percentage of a budget you set."
+  highlights:
+    - value: "3"
+      label: "operating systems with CI-built installers: Windows, macOS and Linux"
+    - value: "0"
+      label: "network connections without an Admin key: the estimate comes only from the local logs"
   tagline: Tray app for Windows, macOS and Linux that estimates your Claude Code usage from its local logs, as a percentage of a budget you set.
   achievements:
     - text: 82 tests passing, with clean clippy, rustfmt, tsc and build.

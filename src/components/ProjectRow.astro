@@ -1,0 +1,52 @@
+---
+// Una fila de la portada: imagen a un lado y texto al otro (alterna con `flip`)
+import type { CollectionEntry } from 'astro:content';
+import Frame from './Frame.astro';
+import { ui, projectPath, type Lang } from '../i18n';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+  index: number;
+}
+const { project, lang, index } = Astro.props;
+const d = project.data;
+const c = d[lang];
+const t = ui[lang];
+const href = projectPath(lang, project.id);
+const cover = lang === 'en' && d.coverEn ? d.coverEn : d.cover;
+---
+<article class:list={['row', { 'row--flip': index % 2 === 1 }]} aria-labelledby={`t-${project.id}`}>
+  <a href={href} class="row-media" tabindex="-1" aria-hidden="true">
+    <Frame
+      src={cover}
+      alt=""
+      widths={[640, 960, 1280]}
+      sizes="(min-width: 64rem) 38rem, 100vw"
+      eager={index < 2}
+    />
+  </a>
+  <div class="row-body">
+    <p class="row-index mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+    <div class="row-head">
+      <h3 id={`t-${project.id}`}><a href={href}>{d.title}</a></h3>
+      {d.private && <span class="badge">{t.privateCode}</span>}
+    </div>
+    <p class="row-summary">{c.summary}</p>
+    <ul class="tags" aria-label={t.stack}>
+      {d.stack.slice(0, 4).map((s) => <li>{s}</li>)}
+    </ul>
+    <dl class="figures">
+      {c.highlights.map((h) => (
+        <div class="figure">
+          <dt>{h.label}</dt>
+          <dd class="mono">{h.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="row-links">
+      <a class="link-strong" href={href} aria-label={`${t.detailsOf} ${d.title}`}>{t.details} <span aria-hidden="true">→</span></a>
+      {d.repo && <a href={d.repo} aria-label={`${t.repoLong}: ${d.title}`}>{t.repo}</a>}
+    </p>
+  </div>
+</article>

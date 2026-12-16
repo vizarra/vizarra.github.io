@@ -1,0 +1,29 @@
+---
+// Imagen dentro de un marco de ventana sencillo, siempre 16:10 y sin recortes
+// (object-fit: contain). Las portadas ya vienen compuestas a 16:10.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  eager?: boolean;
+  /** Si se da, la imagen enlaza a este destino (por ejemplo, el fichero a tamaño real) */
+  href?: string;
+}
+const { src, alt, widths, sizes, eager = false, href } = Astro.props;
+---
+<div class="frame">
+  <div class="frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="frame-media">
+    {href ? (
+      <a href={href}>
+        <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+      </a>
+    ) : (
+      <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+    )}
+  </div>
+</div>
