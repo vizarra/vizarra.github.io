@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CvTailorDiagram from './CvTailorDiagram.astro';
+import { ui, homePath, projectPath, type Lang } from '../i18n';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  lang: Lang;
+}
+const { project, lang } = Astro.props;
+const d = project.data;
+const c = d[lang];
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+---
+<Base lang={lang} title={d.title} description={c.tagline} altPath={projectPath(other, project.id)}>
+  <p><a href={`${homePath(lang)}#proyectos`}>{t.back}</a></p>
+  <article class="project">
+    <header class="project-head">
+      <h1>{d.title}</h1>
+      {d.private && <span class="badge">{t.privateCode}</span>}
+    </header>
+    <p class="lead">{c.tagline}</p>
+    <ul class="stack" aria-label={t.stack}>{d.stack.map((s) => <li>{s}</li>)}</ul>
+    <p class="links">
+      {d.repo && <a href={d.repo}>{t.repo}</a>}
+      {d.release && <a href={d.release.url}>Release {d.release.label}</a>}
+      {d.demo && <a href={d.demo}>Demo</a>}
+    </p>
+
+    <h2>{t.achievements}</h2>
+    <ul class="achievements">
+      {c.achievements.map((a) => (
+        <li>{a.text} <span class="source">({a.source})</span></li>
+      ))}
+    </ul>
+
+    {d.diagram === 'cv-tailor-bot' && (
+      <>
+        <h2>{t.architecture}</h2>
+        <CvTailorDiagram lang={lang} />
+      </>
+    )}
+
+    {c.decision && (
+      <>
+        <h2>{t.decision}: {c.decision.title}</h2>
+        {c.decision.body.map((p) => <p>{p}</p>)}
+      </>
+    )}
+
+    {c.limits.length > 0 && (
+      <>
+        <h2>{t.limits}</h2>
+        <ul>{c.limits.map((l) => <li>{l}</li>)}</ul>
+      </>
+    )}
+
+    {d.gallery.length > 0 && (
+      <>
+        <h2>{t.gallery}</h2>
+        <div class="gallery">
+          {d.gallery.map((g) => (
+            <figure>
+              <a href={g.src.src}>
+                <Image src={g.src} alt={g.alt[lang]} widths={[480, 960]} sizes="(min-width: 60rem) 30rem, 100vw" />
+              </a>
+              {g.caption && <figcaption>{g.caption[lang]}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </>
+    )}
+  </article>
+</Base>

@@ -1,0 +1,37 @@
+---
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const pasos = es
+  ? [
+      ['Navegador (React)', 'Sube el CV en PDF y pega la oferta'],
+      ['Express en 127.0.0.1', 'Valida la subida: PDF de hasta 10 MB, oferta de 100 a 30.000 caracteres'],
+      ['pdf-parse', 'Extrae el texto del CV'],
+      ['Ollama · llamada 1', 'Estructura el CV en JSON'],
+      ['Ollama · llamada 2', 'Lo adapta a la oferta y al idioma elegido'],
+      ['Puppeteer (Chrome sin red)', 'Imprime la plantilla ATS a PDF'],
+      ['Navegador', 'Recibe el progreso y el PDF por Server-Sent Events'],
+    ]
+  : [
+      ['Browser (React)', 'Uploads the PDF CV and pastes the offer'],
+      ['Express on 127.0.0.1', 'Validates the upload: PDF up to 10 MB, offer of 100 to 30,000 characters'],
+      ['pdf-parse', 'Extracts the CV text'],
+      ['Ollama · call 1', 'Structures the CV as JSON'],
+      ['Ollama · call 2', 'Tailors it to the offer and chosen language'],
+      ['Puppeteer (Chrome, no network)', 'Prints the ATS template to PDF'],
+      ['Browser', 'Receives progress and the PDF via Server-Sent Events'],
+    ];
+---
+<figure class="diagram">
+  <ol class="flow">
+    {pasos.map(([nombre, que]) => (
+      <li><strong>{nombre}</strong><span>{que}</span></li>
+    ))}
+  </ol>
+  <figcaption>
+    {es
+      ? 'Todo ocurre en el equipo del usuario: ninguna flecha sale a internet.'
+      : "Everything happens on the user's machine: no arrow leaves for the internet."}
+  </figcaption>
+</figure>

@@ -1,0 +1,108 @@
+export type Lang = 'es' | 'en';
+
+export const ui = {
+  es: {
+    htmlTitle: 'Vicente Zambrana Arranz · Proyectos',
+    description: 'Proyectos de software: backend, datos e IA local. Cada cifra está medida.',
+    skip: 'Saltar al contenido',
+    intro: 'Proyectos de software: backend, datos e IA local.',
+    introNote: 'Cada cifra de esta página sale de algo ejecutado o medido; al lado se indica la fuente.',
+    projects: 'Proyectos',
+    skills: 'Habilidades',
+    skillsNote: 'Solo lo que respaldan estos proyectos.',
+    backedBy: 'En',
+    contact: 'Contacto',
+    privateCode: 'Código privado',
+    repo: 'Código en GitHub',
+    details: 'Ver detalles',
+    detailsOf: 'Detalles de',
+    back: '← Todos los proyectos',
+    achievements: 'Resultados',
+    decision: 'Decisión técnica',
+    limits: 'Límites',
+    gallery: 'Capturas',
+    architecture: 'Arquitectura',
+    stack: 'Stack',
+    otherLang: 'English',
+    otherLangLabel: 'Read in English',
+    footer: 'Sitio estático hecho con Astro y publicado en GitHub Pages.',
+  },
+  en: {
+    htmlTitle: 'Vicente Zambrana Arranz · Projects',
+    description: 'Software projects: backend, data and local AI. Every figure is measured.',
+    skip: 'Skip to content',
+    intro: 'Software projects: backend, data and local AI.',
+    introNote: 'Every figure on this page comes from something that was run or measured; its source is shown next to it.',
+    projects: 'Projects',
+    skills: 'Skills',
+    skillsNote: 'Only what these projects back up.',
+    backedBy: 'In',
+    contact: 'Contact',
+    privateCode: 'Private code',
+    repo: 'Code on GitHub',
+    details: 'See details',
+    detailsOf: 'Details of',
+    back: '← All projects',
+    achievements: 'Results',
+    decision: 'Technical decision',
+    limits: 'Limits',
+    gallery: 'Screenshots',
+    architecture: 'Architecture',
+    stack: 'Stack',
+    otherLang: 'Español',
+    otherLangLabel: 'Leer en español',
+    footer: 'Static site built with Astro and hosted on GitHub Pages.',
+  },
+} as const;
+
+export const contact = {
+  email: 'zambranauma@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/vicente-zambrana-arranz',
+  linkedinLabel: 'linkedin.com/in/vicente-zambrana-arranz',
+};
+
+/** Ruta de la página de un proyecto en cada idioma */
+export const projectPath = (lang: Lang, id: string) =>
+  lang === 'es' ? `/proyectos/${id}/` : `/en/projects/${id}/`;
+export const homePath = (lang: Lang) => (lang === 'es' ? '/' : '/en/');
+
+/** Habilidades agrupadas, backend primero; cada grupo dice qué proyectos lo respaldan */
+export const skills: { group: Record<Lang, string>; items: Record<Lang, string[]>; projects: string[] }[] = [
+  {
+    group: { es: 'Backend', en: 'Backend' },
+    items: {
+      es: ['Node.js', 'Express', 'Rust', 'Python', 'APIs REST', 'Server-Sent Events'],
+      en: ['Node.js', 'Express', 'Rust', 'Python', 'REST APIs', 'Server-Sent Events'],
+    },
+    projects: ['cv-tailor-bot', 'monitor-uso-claude', 'lol-worlds-predictor'],
+  },
+  {
+    group: { es: 'Datos y modelos', en: 'Data and models' },
+    items: {
+      es: ['DuckDB', 'pandas', 'scikit-learn', 'Bradley–Terry', 'Backtest walk-forward', 'Calibración de probabilidades'],
+      en: ['DuckDB', 'pandas', 'scikit-learn', 'Bradley–Terry', 'Walk-forward backtesting', 'Probability calibration'],
+    },
+    projects: ['lol-worlds-predictor'],
+  },
+  {
+    group: { es: 'IA local', en: 'Local AI' },
+    items: {
+      es: ['Ollama', 'Prompts con salida JSON'],
+      en: ['Ollama', 'Prompts with JSON output'],
+    },
+    projects: ['cv-tailor-bot'],
+  },
+  {
+    group: { es: 'Frontend y escritorio', en: 'Frontend and desktop' },
+    items: { es: ['React', 'TypeScript', 'Vite', 'Tauri 2'], en: ['React', 'TypeScript', 'Vite', 'Tauri 2'] },
+    projects: ['cv-tailor-bot', 'monitor-uso-claude'],
+  },
+  {
+    group: { es: 'Calidad y entrega', en: 'Quality and delivery' },
+    items: {
+      es: ['pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'GitHub Actions', 'Releases multiplataforma'],
+      en: ['pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'GitHub Actions', 'Cross-platform releases'],
+    },
+    projects: ['lol-worlds-predictor', 'cv-tailor-bot', 'monitor-uso-claude'],
+  },
+];

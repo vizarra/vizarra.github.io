@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Ruta equivalente en el otro idioma */
+  altPath: string;
+}
+const { lang, title, description, altPath } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const pageTitle = title ? `${title} · ${t.htmlTitle}` : t.htmlTitle;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternate = new URL(altPath, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? t.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={alternate} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description ?? t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">{t.skip}</a>
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href={lang === 'es' ? '/' : '/en/'}>Vicente Zambrana Arranz</a>
+        <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+          <ul class="nav">
+            <li><a href={`${lang === 'es' ? '/' : '/en/'}#proyectos`}>{t.projects}</a></li>
+            <li><a href={`${lang === 'es' ? '/' : '/en/'}#habilidades`}>{t.skills}</a></li>
+            <li><a href={`${lang === 'es' ? '/' : '/en/'}#contacto`}>{t.contact}</a></li>
+            <li><a href={altPath} hreflang={other} lang={other} aria-label={t.otherLangLabel}>{t.otherLang}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>{t.footer}</p>
+      </div>
+    </footer>
+  </body>
+</html>
