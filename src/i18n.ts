@@ -3,9 +3,11 @@ export type Lang = 'es' | 'en';
 export const ui = {
   es: {
     htmlTitle: 'Vicente Zambrana Arranz · Proyectos',
-    description: 'Proyectos de software: backend, datos e IA local. Cada cifra está medida.',
+    description: 'Desarrollador backend · APIs, bases de datos e IA aplicada. Proyectos con cifras medidas.',
     skip: 'Saltar al contenido',
-    intro: 'Proyectos de software: backend, datos e IA local.',
+    intro: 'Desarrollador backend · APIs, bases de datos e IA aplicada',
+    about: 'Sobre mí',
+    aboutText: 'Titulado en Desarrollo de Aplicaciones Web (DAW) y estudiante del Grado en Ingeniería Informática en UTAMED. Trabajo como técnico de I+D en inteligencia artificial en la Universidad de Málaga, donde desarrollo asistentes basados en LLM.',
     introNote: 'Cada cifra de esta página sale de algo ejecutado o medido; al lado se indica la fuente.',
     projects: 'Proyectos',
     skills: 'Habilidades',
@@ -29,9 +31,11 @@ export const ui = {
   },
   en: {
     htmlTitle: 'Vicente Zambrana Arranz · Projects',
-    description: 'Software projects: backend, data and local AI. Every figure is measured.',
+    description: 'Backend developer · APIs, databases and applied AI. Projects with measured figures.',
     skip: 'Skip to content',
-    intro: 'Software projects: backend, data and local AI.',
+    intro: 'Backend developer · APIs, databases and applied AI',
+    about: 'About me',
+    aboutText: "I hold a higher vocational diploma in Web Application Development (DAW) and I'm studying for a Bachelor's degree in Computer Engineering at UTAMED. I work as an AI R&D technician at the University of Málaga, where I build LLM-based assistants.",
     introNote: 'Every figure on this page comes from something that was run or measured; its source is shown next to it.',
     projects: 'Projects',
     skills: 'Skills',

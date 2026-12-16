@@ -29,11 +29,13 @@ const projects = defineCollection({
       demo: z.url().optional(),
       release: z.object({ label: z.string(), url: z.url() }).optional(),
       cover: image(),
+      // Versión inglesa de la portada, si la hay (por ejemplo, un gráfico con textos en inglés)
+      coverEn: image().optional(),
       coverAlt: texto,
       // cover: recorta para llenar la tarjeta; contain: la muestra entera (gráficos anchos)
       coverFit: z.enum(['cover', 'contain']).default('cover'),
       gallery: z
-        .array(z.object({ src: image(), alt: texto, caption: texto.optional() }))
+        .array(z.object({ src: image(), srcEn: image().optional(), alt: texto, caption: texto.optional() }))
         .default([]),
       diagram: z.enum(['cv-tailor-bot']).optional(),
       es: idioma,

@@ -4,19 +4,22 @@ title: lol-worlds-predictor
 stack: [Python, DuckDB, pandas, scikit-learn, pytest, GitHub Actions]
 repo: https://github.com/vizarra/lol-worlds-predictor
 cover: ../../assets/lol-worlds-predictor/comparacion.png
+coverEn: ../../assets/lol-worlds-predictor/comparacion.en.png
 coverFit: contain
 coverAlt:
   es: "Comparación de modelos en torneos internacionales 2023–2025. Log loss: Bradley–Terry 0,625, región más fuerte 0,661, Elo 0,702, moneda 0,693. Acierto por partida y por serie: Bradley–Terry 65,4 % y 72,1 %, región más fuerte 63,9 % y 69,9 %, Elo 55,6 % y 58,9 %."
   en: "Model comparison on 2023–2025 international events. Log loss: Bradley–Terry 0.625, strongest region 0.661, Elo 0.702, coin flip 0.693. Accuracy per game and per series: Bradley–Terry 65.4 % and 72.1 %, strongest region 63.9 % and 69.9 %, Elo 55.6 % and 58.9 %."
 gallery:
   - src: ../../assets/lol-worlds-predictor/comparacion.png
+    srcEn: ../../assets/lol-worlds-predictor/comparacion.en.png
     alt:
       es: "Comparación de modelos: log loss y acierto por partida y por serie (532 partidas, 219 series)"
-      en: "Model comparison: log loss and accuracy per game and per series (532 games, 219 series); chart labels in Spanish"
+      en: "Model comparison: log loss and accuracy per game and per series (532 games, 219 series)"
   - src: ../../assets/lol-worlds-predictor/calibracion.png
+    srcEn: ../../assets/lol-worlds-predictor/calibracion.en.png
     alt:
       es: Curva de calibración de los tres modelos, probabilidad predicha frente a frecuencia observada
-      en: Calibration curve of the three models, predicted probability against observed frequency; chart labels in Spanish
+      en: Calibration curve of the three models, predicted probability against observed frequency
 es:
   tagline: Predice partidas y series internacionales de League of Legends y elige los picks del Pick'Em de Worlds, con un modelo Bradley–Terry que estima la fuerza de cada liga.
   achievements:

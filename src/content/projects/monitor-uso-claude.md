@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 1
 title: monitor-uso-claude
 stack: [Rust, Tauri 2, TypeScript, Vite, GitHub Actions]
 repo: https://github.com/vizarra/monitor-uso-claude

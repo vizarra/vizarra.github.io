@@ -15,7 +15,7 @@ const href = projectPath(lang, project.id);
 ---
 <article class="card" aria-labelledby={`t-${project.id}`}>
   <a href={href} class="card-media" tabindex="-1" aria-hidden="true">
-    <Image src={d.cover} alt="" widths={[400, 800]} sizes="(min-width: 60rem) 22rem, 100vw" class={`card-img ${d.coverFit === 'contain' ? 'contain' : ''}`} loading="eager" />
+    <Image src={lang === 'en' && d.coverEn ? d.coverEn : d.cover} alt="" widths={[400, 800]} sizes="(min-width: 60rem) 22rem, 100vw" class={`card-img ${d.coverFit === 'contain' ? 'contain' : ''}`} loading="eager" />
   </a>
   <div class="card-body">
     <div class="card-head">

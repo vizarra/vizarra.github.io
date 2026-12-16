@@ -58,6 +58,8 @@ section > h2 { scroll-margin-top: 1rem; }
 .lead { font-size: 1.125rem; color: var(--muted); margin: 0 0 1rem; }
 .hero-contact { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .muted { color: var(--muted); }
+.about { max-width: 46rem; font-size: 1.075rem; margin: 0; }
+#sobre-mi h2 { margin-top: 2rem; }
 
 .cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }

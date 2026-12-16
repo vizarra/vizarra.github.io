@@ -62,14 +62,17 @@ const other: Lang = lang === 'es' ? 'en' : 'es';
       <>
         <h2>{t.gallery}</h2>
         <div class="gallery">
-          {d.gallery.map((g) => (
+          {d.gallery.map((g) => {
+            const src = lang === 'en' && g.srcEn ? g.srcEn : g.src;
+            return (
             <figure>
-              <a href={g.src.src}>
-                <Image src={g.src} alt={g.alt[lang]} widths={[480, 960]} sizes="(min-width: 60rem) 30rem, 100vw" />
+              <a href={src.src}>
+                <Image src={src} alt={g.alt[lang]} widths={[480, 960]} sizes="(min-width: 60rem) 30rem, 100vw" />
               </a>
               {g.caption && <figcaption>{g.caption[lang]}</figcaption>}
             </figure>
-          ))}
+            );
+          })}
         </div>
       </>
     )}

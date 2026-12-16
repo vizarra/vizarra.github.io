@@ -40,6 +40,7 @@ const alternate = new URL(altPath, Astro.site);
         <a class="brand" href={lang === 'es' ? '/' : '/en/'}>Vicente Zambrana Arranz</a>
         <nav aria-label={lang === 'es' ? 'Principal' : 'Main'}>
           <ul class="nav">
+            <li><a href={`${lang === 'es' ? '/' : '/en/'}#sobre-mi`}>{t.about}</a></li>
             <li><a href={`${lang === 'es' ? '/' : '/en/'}#proyectos`}>{t.projects}</a></li>
             <li><a href={`${lang === 'es' ? '/' : '/en/'}#habilidades`}>{t.skills}</a></li>
             <li><a href={`${lang === 'es' ? '/' : '/en/'}#contacto`}>{t.contact}</a></li>

@@ -20,6 +20,11 @@ const titleOf = (id: string) => projects.find((p) => p.id === id)?.data.title ??
     </p>
   </section>
 
+  <section id="sobre-mi" aria-labelledby="h-sobre-mi">
+    <h2 id="h-sobre-mi">{t.about}</h2>
+    <p class="about">{t.aboutText}</p>
+  </section>
+
   <section id="proyectos" aria-labelledby="h-proyectos">
     <h2 id="h-proyectos">{t.projects}</h2>
     <div class="cards">

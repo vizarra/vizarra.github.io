@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 3
 title: CV Tailor Bot
 stack: [Node.js, Express, React, Ollama, Puppeteer, node:test]
 private: true
