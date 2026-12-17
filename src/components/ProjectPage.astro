@@ -19,8 +19,6 @@ const title = d.title[lang];
 const other: Lang = lang === 'es' ? 'en' : 'es';
 const cover = lang === 'en' && d.coverEn ? d.coverEn : d.cover;
 const sola = d.gallery.length === 1; // una sola captura ocupa todo el ancho
-// Cifras destacadas que cita cada logro, para que «Cómo se ha medido» diga de qué cifra habla
-const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => h.value);
 ---
 <Base lang={lang} title={title} description={c.tagline} altPath={projectPath(other, project.id)} section="projects">
   <article class="project card panel">
@@ -50,7 +48,7 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
         <div class="figure">
           <dt>{h.label}</dt>
           <dd>
-            <span class="mono">{h.value}</span><a class="cite mono" href={`#medida-${h.ref}`}><span class="visually-hidden">{t.note} </span>[{h.ref}]<span class="visually-hidden">: {t.howMeasured}</span></a>
+            {h.value}
           </dd>
         </div>
       ))}
@@ -68,7 +66,7 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
       <h2>{t.achievements}</h2>
       <ol class="results">
         {c.achievements.map((a, i) => (
-          <li id={`resultado-${i + 1}`}>{a.text} <a class="cite mono" href={`#medida-${i + 1}`}><span class="visually-hidden">{t.note} </span>[{i + 1}]<span class="visually-hidden">: {t.howMeasured}</span></a></li>
+          <li>{a.text} <span class="result-source">{t.howMeasured}: {a.source}.</span></li>
         ))}
       </ol>
 
@@ -124,19 +122,5 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
       </section>
     )}
 
-    <section class="measured" aria-labelledby="h-medida">
-      <h2 id="h-medida">{t.howMeasured}</h2>
-      <ol>
-        {c.achievements.map((a, i) => {
-          const v = citas(i + 1);
-          return (
-            <li id={`medida-${i + 1}`}>
-              <span class="measured-what">{v.length ? v.join(' · ') : `${t.result} ${i + 1}`}</span>: {a.source}.{' '}
-              <a href={`#resultado-${i + 1}`} aria-label={`${t.backToResult} ${i + 1}`}><Arrow dir="up" /></a>
-            </li>
-          );
-        })}
-      </ol>
-    </section>
   </article>
 </Base>

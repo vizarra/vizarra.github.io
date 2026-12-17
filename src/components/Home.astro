@@ -5,6 +5,7 @@ import ProjectRow from './ProjectRow.astro';
 import Lissajous from './Lissajous.astro';
 import { ui, skills, contact, type Lang } from '../i18n';
 import { cvPath } from '../cv';
+import Icon from './Icon.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -21,15 +22,15 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       <ul class="actions">
         <li><a class="btn btn-primary" href="#proyectos">{t.projects}</a></li>
         <li><a class="btn" href={cvPath(lang)}>{t.cv}</a></li>
-        <li><a class="btn" href={contact.github}>GitHub</a></li>
-        <li><a class="btn" href={contact.linkedin}>LinkedIn</a></li>
-        <li><a class="btn" href={`mailto:${contact.email}`}>{t.email}</a></li>
+        <li><a class="btn btn-icon" href={contact.github}><Icon name="github" /> GitHub</a></li>
+        <li><a class="btn btn-icon" href={contact.linkedin}><Icon name="linkedin" /> LinkedIn</a></li>
+        <li><a class="btn btn-icon" href={`mailto:${contact.email}`}><Icon name="mail" /> {t.email}</a></li>
       </ul>
     </div>
   </section>
 
   <section id="proyectos" class="section" aria-labelledby="h-proyectos">
-    <h2 id="h-proyectos" class="section-title">{t.projects} <span class="count mono" aria-hidden="true">{projects.length}</span></h2>
+    <h2 id="h-proyectos" class="section-title">{t.projects}</h2>
     <p class="section-note projects-note">{t.projectsNote}</p>
     <div class="rows">
       {projects.map((p, i) => <ProjectRow project={p} lang={lang} index={i} />)}
@@ -62,12 +63,21 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
     <div class="card panel">
       <h2 id="h-contacto" class="section-title">{t.contact}</h2>
       <p class="contact-text">{t.contactText}</p>
-      <p class="contact-mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+      {/* El enlace mailto abre el programa de correo; si el visitante no tiene uno configurado, el
+          navegador le pregunta cuál usar. El botón «Copiar» evita ese paso (scripts/copiar.ts). */}
+      <div class="contact-mail-row">
+        <p class="contact-mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <button type="button" class="btn btn-icon copy-mail" data-copy={contact.email} data-done={t.copied} hidden>
+          <Icon name="copy" /><span class="copy-label">{t.copy}</span>
+        </button>
+        <span class="copy-status visually-hidden" role="status"></span>
+      </div>
       <ul class="contact-links">
-        <li><a href={contact.linkedin}>{contact.linkedinLabel}</a></li>
-        <li><a href={contact.github}>github.com/vizarra</a></li>
+        <li><a href={contact.linkedin}><Icon name="linkedin" /> {contact.linkedinLabel}</a></li>
+        <li><a href={contact.github}><Icon name="github" /> github.com/vizarra</a></li>
         <li><a href={cvPath(lang)}>{t.cvTitle}</a></li>
       </ul>
     </div>
   </section>
 </Base>
+<script>import '../scripts/copiar';</script>

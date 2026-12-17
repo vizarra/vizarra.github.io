@@ -10,6 +10,7 @@ import '../styles/global.css';
 import Network from '../components/Network.astro';
 import Arrow from '../components/Arrow.astro';
 import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
 import { ui, contact, type Lang } from '../i18n';
 import { cvPath } from '../cv';
 
@@ -111,11 +112,10 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
       <div class="wrap footer-row">
         <p>© 2026 {t.name}</p>
         <p class="footer-links">
-          <a href={`mailto:${contact.email}`}>{t.email}</a>
-          <a href={contact.linkedin}>LinkedIn</a>
-          <a href={contact.github}>GitHub</a>
+          <a class="icon-link" href={`mailto:${contact.email}`} aria-label={t.email} title={t.email}><Icon name="mail" size={20} /></a>
+          <a class="icon-link" href={contact.linkedin} aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" size={20} /></a>
+          <a class="icon-link" href={contact.github} aria-label="GitHub" title="GitHub"><Icon name="github" size={20} /></a>
         </p>
-        <p class="footer-note">{t.footer}</p>
       </div>
       {/* Dentro del pie para que esté en un landmark; es position: fixed, así que se ve igual */}
       <a class="to-top" href="#top" aria-label={t.toTop}><Arrow dir="up" /></a>
