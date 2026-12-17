@@ -53,7 +53,7 @@ const cover = lang === 'en' && d.coverEn ? d.coverEn : d.cover;
       ))}
     </dl>
     <p class="row-links">
-      <a class="link-strong" href={href} aria-label={`${t.detailsOf} ${title}`}>{t.details} <Arrow /></a>
+      <a class="link-strong" href={href}>{t.details}<span class="visually-hidden">: {title}</span> <Arrow /></a>
       {d.repo && <a href={d.repo} aria-label={`${t.repo}: ${title}`}>{t.repo}</a>}
     </p>
   </div>
