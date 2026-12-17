@@ -9,6 +9,7 @@ import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-la
 import '../styles/global.css';
 import Network from '../components/Network.astro';
 import Arrow from '../components/Arrow.astro';
+import Logo from '../components/Logo.astro';
 import { ui, contact, type Lang } from '../i18n';
 import { cvPath } from '../cv';
 
@@ -74,7 +75,7 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
     <a class="skip" href="#contenido">{t.skip}</a>
     <header class="site-header">
       <div class="wrap header-row">
-        <a class="brand" href={home}><span class="brand-mark mono" aria-hidden="true">vz</span> {t.name}</a>
+        <a class="brand" href={home}><Logo /> {t.name}</a>
         <nav class="nav-wide" aria-label={t.nav}>
           <ul class="nav">
             {links.map(([href, label, actual]) => <li><a href={href} aria-current={actual}>{label}</a></li>)}

@@ -29,7 +29,8 @@ for (const [ruta, nombre] of paginas) {
     const q = (s) => document.querySelector(s)?.textContent.trim() ?? '';
     const esCaso = !!document.querySelector('.project-head');
     const datos = {
-      nombre: q('.brand').replace(/^vz\s*/, ''),
+      nombre: q('.brand'),
+      marca: document.querySelector('.brand-mark').outerHTML,
       titulo: esCaso ? q('.project-head h1') : q('#h-nombre'),
       rol,
       entradilla: esCaso ? '' : q('.hero .pitch'),
@@ -41,7 +42,7 @@ for (const [ruta, nombre] of paginas) {
     document.documentElement.className = '';
     document.body.innerHTML = `
       <div class="og">
-        <p class="og-marca"><span class="brand-mark mono">vz</span> ${esCaso ? e(datos.nombre) : ''}</p>
+        <p class="og-marca">${datos.marca} ${esCaso ? e(datos.nombre) : ''}</p>
         <div>
           <p class="og-titulo">${e(datos.titulo)}</p>
           <p class="og-linea">${e(datos.rol)}</p>
@@ -56,7 +57,7 @@ for (const [ruta, nombre] of paginas) {
               border-left: 16px solid var(--accent); background: var(--bg); color: var(--text); }
         .og p { margin: 0; }
         .og-marca { display: flex; align-items: center; gap: 16px; font-size: 30px; font-weight: 600; }
-        .og .brand-mark { width: 52px; height: 52px; font-size: 22px; border-radius: 10px; }
+        .og .brand-mark { width: 52px; height: 52px; }
         .og > div { align-self: center; }
         .og-titulo { font-size: 72px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; text-wrap: balance; }
         .og-linea { margin-top: 20px !important; font-size: 30px; line-height: 1.35; color: var(--accent); font-weight: 500; }

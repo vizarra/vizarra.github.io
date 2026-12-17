@@ -85,7 +85,7 @@ main { overflow-x: clip; }
 .site-header { border-bottom: 1px solid var(--panel-border); background: var(--panel-tint); -webkit-backdrop-filter: blur(var(--panel-blur)); backdrop-filter: blur(var(--panel-blur)); }
 .header-row { display: flex; gap: var(--sp-3) var(--sp-6); align-items: center; padding-block: var(--sp-3); }
 .brand { display: inline-flex; align-items: center; gap: var(--sp-2); margin-right: auto; font-weight: 600; color: var(--text); text-decoration: none; min-width: 0; }
-.brand-mark { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; flex-shrink: 0; border-radius: 7px; background: var(--accent); color: var(--accent-ink); font-size: var(--fs-xs); font-weight: 700; }
+.brand-mark { display: block; width: 1.9rem; height: 1.9rem; flex-shrink: 0; color: var(--accent); }
 .nav { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin: 0; padding: 0; font-size: var(--fs-s); }
 .nav a, .menu-list a { color: var(--muted); text-decoration: none; }
 .nav a { display: inline-block; padding-block: var(--sp-2); }
