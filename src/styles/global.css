@@ -122,6 +122,11 @@ main { overflow-x: clip; }
 .site-footer { border-top: 1px solid var(--card-border); margin-top: var(--sp-9); background: var(--card); color: var(--muted); font-size: var(--fs-s); }
 .footer-row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; padding-block: var(--sp-6); }
 .footer-row p { margin: 0; }
+.footer-start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); }
+/* Pausa de las animaciones: texto pequeño, sin aspecto de botón hasta pasar por encima */
+.motion-toggle { font: inherit; font-size: var(--fs-xs); color: var(--muted); background: none; border: 0; padding: var(--sp-2) 0; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; cursor: pointer; }
+.motion-toggle:hover { color: var(--text); text-decoration-color: currentColor; }
+.motion-toggle[hidden] { display: none; }
 .footer-links { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 .footer-links a { display: inline-block; padding-block: var(--sp-1); }
 .footer-links .icon-link { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 8px; color: var(--muted); }
@@ -349,6 +354,8 @@ main { overflow-x: clip; }
   animation-duration: var(--signal-dur); animation-timing-function: linear; animation-iteration-count: infinite;
 }
 @media (prefers-reduced-motion: reduce) { .net-signal { display: none; } }
+/* Pausadas desde el botón de la cabecera (movimiento.ts): las señales se quedan donde están */
+.sin-movimiento .net-signal { animation-play-state: paused; }
 
 /* ---------- Curva de Lissajous (sello de la cabecera) ---------- */
 .lissajous { position: absolute; right: 0; top: 50%; width: var(--curve-size); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }

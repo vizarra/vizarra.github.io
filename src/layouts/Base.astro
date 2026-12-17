@@ -104,7 +104,13 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
     </main>
     <footer class="site-footer">
       <div class="wrap footer-row">
-        <p>© 2026 {t.name}</p>
+        <p class="footer-start">
+          <span>© 2026 {t.name}</span>
+          {/* Pausa de la red y la curva (WCAG 2.2.2), discreta en el pie. Oculta hasta que
+              movimiento.ts sabe que hay algo moviéndose: sin JavaScript, en móvil o con
+              movimiento reducido no hace falta */}
+          <button class="motion-toggle" type="button" data-pausar={t.pauseMotion} data-reanudar={t.resumeMotion} hidden>{t.pauseMotion}</button>
+        </p>
         <p class="footer-links">
           <a class="icon-link" href={`mailto:${contact.email}`} aria-label={t.email} title={t.email}><Icon name="mail" size={20} /></a>
           <a class="icon-link" href={contact.linkedin} aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" size={20} /></a>
