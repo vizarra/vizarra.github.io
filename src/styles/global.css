@@ -161,7 +161,7 @@ main { overflow-x: clip; }
 .row h3 { font-size: clamp(var(--fs-l), 2.4vw, var(--fs-xl)); margin: 0; }
 .row h3 a { color: var(--text); text-decoration: none; }
 .row h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.row-summary { margin: 0; font-size: var(--fs-m); }
+.row-summary { margin: 0; font-size: var(--fs-m); line-height: 1.55; }
 .row-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0.25rem 0 0; font-weight: 600; }
 .row-links a { display: inline-flex; align-items: center; gap: 0.35rem; padding-block: 0.2rem; }
 .link-strong { text-decoration: none; }
