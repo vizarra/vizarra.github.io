@@ -23,7 +23,7 @@ const sola = d.gallery.length === 1; // una sola captura ocupa todo el ancho
 const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => h.value);
 ---
 <Base lang={lang} title={title} description={c.tagline} altPath={projectPath(other, project.id)}>
-  <article class="project">
+  <article class="project glass panel">
     <p class="back"><a href={`${homePath(lang)}#proyectos`}><Arrow dir="left" /> {t.back}</a></p>
     <header class="project-head">
       <div class="title-block">

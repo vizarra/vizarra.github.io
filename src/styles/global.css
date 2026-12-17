@@ -1,6 +1,6 @@
 /* Portfolio: sobrio y técnico. IBM Plex Sans para el texto, JetBrains Mono solo para
    cifras, código, etiquetas de stack y nombres de repo, y un único color de acento
-   (verde azulado). Sin JavaScript. Las imágenes van sobre placas lisas, sin marco de
+   (verde azulado). JavaScript opcional y pequeño: curva de Lissajous, brillo de la red bajo el ratón y respaldo de los efectos de scroll. Las imágenes van sobre placas lisas, sin marco de
    ventana, y cada cifra destacada cita su fuente con [n]. */
 
 :root {
@@ -59,7 +59,7 @@ h1, h2, h3, .brand { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
 .skip:focus { left: 0.5rem; }
 
 /* ---------- Cabecera y pie ---------- */
-.site-header { border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 88%, transparent); }
+.site-header { border-bottom: 1px solid var(--panel-border); background: var(--panel-tint); -webkit-backdrop-filter: blur(var(--panel-blur)); backdrop-filter: blur(var(--panel-blur)); }
 .header-row { display: flex; gap: 0.75rem 2rem; align-items: center; padding-block: 0.85rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; margin-right: auto; font-weight: 600; color: var(--text); text-decoration: none; min-width: 0; }
 .brand-mark { display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; flex-shrink: 0; border-radius: 7px; background: var(--accent); color: var(--accent-ink); font-size: 0.85rem; font-weight: 700; }
@@ -91,7 +91,7 @@ h1, h2, h3, .brand { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
   .brand { font-size: 0.9rem; gap: 0.45rem; }
 }
 
-.site-footer { border-top: 1px solid var(--border); margin-top: 6rem; color: var(--muted); font-size: 0.9rem; }
+.site-footer { border-top: 1px solid var(--panel-border); margin-top: 6rem; background: var(--panel-tint); -webkit-backdrop-filter: blur(var(--panel-blur)); backdrop-filter: blur(var(--panel-blur)); color: var(--muted); font-size: 0.9rem; }
 .footer-row { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; align-items: baseline; justify-content: space-between; padding-block: 1.75rem; }
 .footer-row p { margin: 0; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
@@ -120,11 +120,8 @@ h1, h2, h3, .brand { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
 }
 
 /* ---------- Portada ---------- */
-.hero {
-  padding: clamp(4rem, 10vw, 7.5rem) 0 clamp(3rem, 7vw, 5rem);
-  border-bottom: 1px solid var(--border);
-}
-.hero h1 { font-size: clamp(2.7rem, 7.5vw, 5.25rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; margin: 0; }
+.hero { position: relative; padding: clamp(3rem, 8vw, 6rem) 0 clamp(1rem, 3vw, 2rem); }
+.hero h1 { hyphens: manual; font-size: clamp(2.4rem, 6.5vw, 4.6rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; margin: 0; }
 .role { font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 500; line-height: 1.45; color: var(--accent); margin: 1.25rem 0 0; }
 .pitch { font-size: clamp(1.1rem, 2.1vw, 1.3rem); line-height: 1.55; color: var(--muted); max-width: 40rem; margin: 1rem 0 0; }
 
@@ -133,7 +130,7 @@ h1, h2, h3, .brand { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
 .count { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
 .section-note { color: var(--muted); margin: 0 0 1.75rem; }
 
-.rows { display: grid; gap: clamp(4rem, 9vw, 7rem); margin-top: 2.5rem; }
+.rows { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); margin-top: 1.5rem; }
 .row { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .row--flip .row-media { order: 2; }
 .row-media { display: block; transition: transform 0.2s ease; }
@@ -257,3 +254,206 @@ h1, h2, h3, .brand { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
 .not-found { padding: clamp(3rem, 9vw, 6rem) 0 2rem; }
 .not-found h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0.5rem 0 0; }
 .nf-code { margin: 0; font-size: clamp(3.5rem, 11vw, 6rem); font-weight: 700; line-height: 1; color: var(--accent); }
+
+/* ================= Fondo, paneles y efectos =================
+   Todo se ajusta con estas variables. */
+:root {
+  /* Red neuronal del fondo (Network.astro) */
+  --net-opacity: 0.42;            /* conexiones */
+  --net-node-opacity: 0.7;        /* nodos */
+  --net-node-size: 6px;
+  --net-draw-start: 0.2;          /* opacidad de cada grupo de conexiones antes de «dibujarse» con el scroll */
+  --net-glow: 0.9;                /* intensidad de lo que ilumina el puntero */
+  --net-hover-radius: 160px;      /* distancia del puntero a la que se encienden los nodos */
+  --signal-dur: 26s;              /* ciclo de cada señal (recorre la red en el 45 % y descansa el resto) */
+  --signal-size: 6px;
+  /* Paneles de cristal */
+  --panel-blur: 10px;
+  --panel-tint: rgb(255 255 255 / 0.66);
+  --panel-tint-hover: rgb(255 255 255 / 0.8);
+  --panel-solid: rgb(255 255 255 / 0.94);  /* sin backdrop-filter o con transparencia reducida */
+  --panel-border: rgb(15 118 110 / 0.16);
+  --panel-radius: 16px;
+  /* Curva de Lissajous (la velocidad la lee lissajous.ts) */
+  --curve-speed: 0.12;            /* radianes de δ por segundo */
+  --curve-morph: 1;               /* 1: pasa de 3:2 a 5:4 y vuelve; 0: solo cambia δ */
+  --curve-size: min(30vw, 22rem);
+  /* Efectos de scroll */
+  --m-dist: 160px;                /* desde cuánto fuera de su columna llegan imagen y texto */
+  --m-scale: 0.92;                /* escala de partida de imagen y texto */
+  --m-rise: 28px;                 /* desde cuánto más abajo suben etiquetas, cifras y paneles */
+  --m-scatter: 1;                 /* dispersión de las etiquetas de Habilidades (hasta ~150 px y ±6°) */
+  --m-end: 36vh;                  /* recorrido hasta quedar colocado: el borde superior del bloque
+                                     llega al 64 % de la pantalla, antes de la mitad donde se lee */
+  --m-dur: 0.6s;                  /* duración en el respaldo con IntersectionObserver */
+  --top-from: 320px;              /* el botón «volver arriba» aparece entre estos dos desplazamientos */
+  --top-to: 480px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --net-opacity: 0.38; --net-node-opacity: 0.65;
+    --panel-tint: rgb(21 25 28 / 0.62); --panel-tint-hover: rgb(21 25 28 / 0.78);
+    --panel-solid: rgb(21 25 28 / 0.94); --panel-border: rgb(255 255 255 / 0.08);
+  }
+}
+
+/* ---------- Red neuronal ---------- */
+.net { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; overflow: hidden; pointer-events: none; }
+.net-layer, .net-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.net-edges { fill: none; stroke: var(--accent); stroke-width: 1; opacity: var(--net-opacity); }
+.net-nodes { fill: none; stroke: var(--accent); stroke-width: var(--net-node-size); stroke-linecap: round; opacity: var(--net-node-opacity); }
+.net-glow { opacity: 0; }
+.glow-e, .glow-n { fill: none; stroke: color-mix(in srgb, var(--accent) calc(var(--net-glow) * 100%), transparent); stroke-linecap: round; }
+.glow-e { stroke-width: 2; }
+.glow-n { stroke-width: calc(var(--net-node-size) + 4px); }
+.net-signal {
+  position: absolute; left: 0; top: 0; width: var(--signal-size); height: var(--signal-size);
+  margin: calc(var(--signal-size) / -2) 0 0 calc(var(--signal-size) / -2); border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 10px 3px color-mix(in srgb, var(--accent) 55%, transparent);
+  opacity: 0;
+  /* animation-name y el retraso los pone Network.astro: un recorrido por señal */
+  animation-duration: var(--signal-dur); animation-timing-function: linear; animation-iteration-count: infinite;
+}
+
+/* ---------- Curva de Lissajous (sello de la cabecera) ---------- */
+.lissajous { position: absolute; right: 0; top: 50%; width: var(--curve-size); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }
+.lissajous svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.lissajous path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+
+/* ---------- Paneles de cristal ---------- */
+.glass {
+  background: var(--panel-tint);
+  -webkit-backdrop-filter: blur(var(--panel-blur)); backdrop-filter: blur(var(--panel-blur));
+  border: 1px solid var(--panel-border); border-radius: var(--panel-radius);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .site-header, .site-footer { background: var(--panel-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .site-header, .site-footer { background: var(--panel-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.panel { padding: clamp(1.25rem, 3vw, 2.25rem); }
+.hero-panel { position: relative; width: fit-content; max-width: min(100%, 44rem); padding: clamp(1.25rem, 3vw, 2.25rem); }
+.glass-chip { display: inline-flex; padding: 0.4rem 1rem; margin-bottom: 0; }
+.row.glass { padding: clamp(1rem, 2.5vw, 2rem); transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+.project.glass { padding: clamp(1.25rem, 3vw, 2.5rem); margin-top: 2rem; }
+.not-found.glass { margin-top: 3rem; }
+@media (hover: hover) and (pointer: fine) {
+  .row.glass:hover { background: var(--panel-tint-hover); transform: translateY(-3px); box-shadow: 0 14px 34px -16px rgb(0 0 0 / 0.22); }
+}
+
+/* ---------- Efectos de scroll: la página «se monta» ----------
+   Con animation-timeline (Chrome, Edge, Safari recientes) van ligados al scroll; si no hay
+   soporte, scripts/montaje.ts usa un IntersectionObserver y estas mismas posiciones. Sin
+   JavaScript, sin soporte o con movimiento reducido, todo está ya en su sitio. */
+@keyframes m-izq { from { opacity: 0; transform: translateX(calc(-1 * var(--m-dist))) scale(var(--m-scale)); } }
+@keyframes m-der { from { opacity: 0; transform: translateX(var(--m-dist)) scale(var(--m-scale)); } }
+@keyframes m-sube { from { opacity: 0; transform: translateY(var(--m-rise)) scale(0.85); } }
+@keyframes m-panel { from { opacity: 0; transform: translateY(calc(var(--m-rise) * 2.5)) scale(0.96); } }
+@keyframes m-dispersa { from { opacity: 0; transform: translate(calc(var(--dx) * var(--m-scatter)), calc(var(--dy) * var(--m-scatter))) rotate(calc(var(--rot) * var(--m-scatter))); } }
+@keyframes net-dibuja { from { opacity: var(--net-draw-start); } to { opacity: 1; } }
+/* Orden de la cascada */
+.tags li, .figure { --k: 0; }
+.tags li:nth-child(2), .figure:nth-child(2) { --k: 1; }
+.tags li:nth-child(3), .figure:nth-child(3) { --k: 2; }
+.tags li:nth-child(4) { --k: 3; }
+.tags li:nth-child(5) { --k: 4; }
+.tags li:nth-child(6) { --k: 5; }
+.tags li:nth-child(7) { --k: 6; }
+.tags li:nth-child(n+8) { --k: 7; }
+/* Punto de partida de cada etiqueta de Habilidades: siete combinaciones distintas */
+.skills .tags li:nth-child(7n+1) { --dx: -140px; --dy: 60px;   --rot: -6deg; }
+.skills .tags li:nth-child(7n+2) { --dx: 95px;   --dy: -110px; --rot: 5deg; }
+.skills .tags li:nth-child(7n+3) { --dx: -60px;  --dy: -140px; --rot: 3deg; }
+.skills .tags li:nth-child(7n+4) { --dx: 150px;  --dy: 40px;   --rot: -4deg; }
+.skills .tags li:nth-child(7n+5) { --dx: -110px; --dy: -50px;  --rot: 6deg; }
+.skills .tags li:nth-child(7n+6) { --dx: 45px;   --dy: 130px;  --rot: -5deg; }
+.skills .tags li:nth-child(7n+7) { --dx: 120px;  --dy: -80px;  --rot: 4deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .net-signal { animation-play-state: running; }
+  @supports (animation-timeline: view()) {
+    /* Líneas de tiempo con nombre en contenedores que no se mueven */
+    #proyectos, #sobre-mi, #habilidades, #contacto { view-timeline-name: --sec; }
+    .row .tags, .skill-group { view-timeline-name: --grupo; }
+    .row .figures { view-timeline-name: --cifras; }
+    .row-media, .row-body, .row .tags li, .row .figure, .section > .panel, #h-proyectos, .skills .tags li {
+      animation-fill-mode: both; animation-timing-function: cubic-bezier(0.25, 0.8, 0.3, 1);
+      animation-duration: auto;
+    }
+    /* Imagen y texto: cada uno con su propia línea de tiempo, desde lados contrarios */
+    .row-media { animation-name: m-izq; }
+    .row-body { animation-name: m-der; }
+    .row--flip .row-media { animation-name: m-der; }
+    .row--flip .row-body { animation-name: m-izq; }
+    .row .tags li, .row .figure { animation-name: m-sube; }
+    .skills .tags li { animation-name: m-dispersa; }
+    .section > .panel, #h-proyectos { animation-name: m-panel; }
+    /* (líneas de tiempo y rangos en reglas aparte: el minificador uniría el atajo animation con
+       animation-timeline en una forma que Chrome no acepta) */
+    .row .row-media, .row .row-body { animation-timeline: view(); animation-range: entry 0% entry var(--m-end); }
+    .row .tags li { animation-timeline: --grupo; animation-range: entry calc(var(--k) * 2.5vh) entry calc(var(--m-end) - 20vh + var(--k) * 2.5vh); }
+    .row .figure { animation-timeline: --cifras; animation-range: entry calc(var(--k) * 5vh) entry calc(var(--m-end) - 12vh + var(--k) * 5vh); }
+    .skills .tags li { animation-timeline: --grupo; animation-range: entry calc(var(--k) * 2vh) entry calc(var(--m-end) - 14vh + var(--k) * 2vh); }
+    .section > .panel, .section #h-proyectos { animation-timeline: --sec; animation-range: entry 0% entry var(--m-end); }
+    /* La red se dibuja con el scroll: cada grupo de conexiones, de izquierda a derecha */
+    .net-gap { animation-name: net-dibuja; animation-timing-function: linear; animation-fill-mode: both; }
+    .net .net-gap { animation-timeline: scroll(root); animation-range: calc((var(--g) - 2) * 9%) calc((var(--g) - 2) * 9% + 14%); }
+  }
+  /* Respaldo sin animation-timeline (montaje.ts pone .montar en <html> y .visto en cada bloque
+     en cuanto asoma por el borde inferior de la pantalla) */
+  .montar :is(.row-media, .row-body, .tags li, .figure, .section > .panel, #h-proyectos) {
+    transition: opacity var(--m-dur) cubic-bezier(0.25, 0.8, 0.3, 1), transform var(--m-dur) cubic-bezier(0.25, 0.8, 0.3, 1);
+    transition-delay: calc(var(--k, 0) * 70ms);
+  }
+  .montar .row-media:not(.visto), .montar .row--flip .row-body:not(.visto) { opacity: 0; transform: translateX(calc(-1 * var(--m-dist))) scale(var(--m-scale)); }
+  .montar .row-body:not(.visto), .montar .row--flip .row-media:not(.visto) { opacity: 0; transform: translateX(var(--m-dist)) scale(var(--m-scale)); }
+  .montar .row .tags:not(.visto) li, .montar .figures:not(.visto) .figure { opacity: 0; transform: translateY(var(--m-rise)) scale(0.85); }
+  .montar :is(.section > .panel, #h-proyectos):not(.visto) { opacity: 0; transform: translateY(calc(var(--m-rise) * 2.5)) scale(0.96); }
+  .montar .skill-group:not(.visto) .tags li { opacity: 0; transform: translate(calc(var(--dx) * var(--m-scatter)), calc(var(--dy) * var(--m-scatter))) rotate(calc(var(--rot) * var(--m-scatter))); }
+}
+/* Lo que sale de su columna no debe crear scroll horizontal. Va en main y no en body: el
+   overflow de body pasa a la ventana, donde Firefox y Safari lo tratan como hidden y aún
+   permiten desplazarla en horizontal. */
+main { display: block; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { .net-signal { display: none; } }
+
+/* ---------- Móvil y pantallas táctiles ---------- */
+@media (max-width: 52rem) {
+  .hero { padding-top: 6.5rem; }
+  .lissajous { --curve-size: 5.5rem; top: 0.75rem; transform: none; opacity: 0.8; }
+  .hero-panel { width: auto; max-width: none; }
+  .panel, .hero-panel, .row.glass { padding: 1.1rem; }
+  :root { --m-dist: 70px; --m-scatter: 0.55; --m-rise: 20px; }
+}
+@media (hover: none), (max-width: 52rem) {
+  .net-signal { display: none; }   /* red estática en móvil */
+}
+/* ---------- Volver arriba ----------
+   Enlace a #top, sin JavaScript: aparece con una animación ligada al scroll al pasar la cabecera.
+   Sin animation-timeline lo oculta montaje.ts mientras la cabecera está cerca (clase .arriba);
+   sin JavaScript y sin soporte, está siempre visible. */
+.to-top {
+  position: fixed; z-index: 30;
+  right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 50%; color: var(--text); font-size: 1.3rem; text-decoration: none;
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.35);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.to-top:hover { border-color: var(--accent); color: var(--accent); }
+.to-top:focus-visible { outline-offset: 4px; border-radius: 50%; }
+@keyframes to-top-in { from { opacity: 0; visibility: hidden; transform: translateY(14px) scale(0.85); } to { opacity: 1; visibility: visible; transform: none; } }
+@keyframes to-top-in-fijo { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@supports (animation-timeline: scroll()) {
+  .to-top { animation-name: to-top-in; animation-fill-mode: both; animation-timing-function: ease-out; animation-duration: auto; }
+  body .to-top { animation-timeline: scroll(root); animation-range: var(--top-from) var(--top-to); }
+  @media (prefers-reduced-motion: reduce) { .to-top { animation-name: to-top-in-fijo; animation-timing-function: steps(1, end); } }
+}
+.arriba .to-top { opacity: 0; visibility: hidden; transform: translateY(14px) scale(0.85); }
+.con-js .to-top { transition: opacity 0.35s ease, visibility 0.35s, transform 0.35s ease, border-color 0.2s ease, color 0.2s ease; }
+@media (prefers-reduced-motion: reduce) { .con-js .to-top { transition: none; } .arriba .to-top { transform: none; } }
+/* En móvil, el pie deja sitio para que el botón no tape su último contenido */
+@media (max-width: 52rem) { .site-footer { padding-bottom: 4.5rem; } }
+
+@media print { .net, .lissajous, .to-top { display: none; } }

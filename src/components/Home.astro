@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectRow from './ProjectRow.astro';
+import Lissajous from './Lissajous.astro';
 import { ui, skills, contact, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -11,49 +12,58 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 <Base lang={lang} altPath={lang === 'es' ? '/en/' : '/'}>
   <section class="hero" aria-labelledby="h-nombre">
-    <h1 id="h-nombre">{t.name}</h1>
-    <p class="role">{t.role}</p>
-    <p class="pitch">{t.pitch}</p>
-    <ul class="actions">
-      <li><a class="btn btn-primary" href="#proyectos">{t.projects}</a></li>
-      <li><a class="btn" href={contact.github}>GitHub</a></li>
-      <li><a class="btn" href={contact.linkedin}>LinkedIn</a></li>
-      <li><a class="btn" href={`mailto:${contact.email}`}>{t.email}</a></li>
-    </ul>
+    <Lissajous />
+    <div class="glass hero-panel">
+      <h1 id="h-nombre">{t.name}</h1>
+      <p class="role">{t.role}</p>
+      <p class="pitch">{t.pitch}</p>
+      <ul class="actions">
+        <li><a class="btn btn-primary" href="#proyectos">{t.projects}</a></li>
+        <li><a class="btn" href={contact.github}>GitHub</a></li>
+        <li><a class="btn" href={contact.linkedin}>LinkedIn</a></li>
+        <li><a class="btn" href={`mailto:${contact.email}`}>{t.email}</a></li>
+      </ul>
+    </div>
   </section>
 
   <section id="proyectos" class="section" aria-labelledby="h-proyectos">
-    <h2 id="h-proyectos" class="section-title">{t.projects} <span class="count mono" aria-hidden="true">{projects.length}</span></h2>
+    <h2 id="h-proyectos" class="section-title glass glass-chip">{t.projects} <span class="count mono" aria-hidden="true">{projects.length}</span></h2>
     <div class="rows">
       {projects.map((p, i) => <ProjectRow project={p} lang={lang} index={i} />)}
     </div>
   </section>
 
-  <section id="sobre-mi" class="section split" aria-labelledby="h-sobre-mi">
-    <h2 id="h-sobre-mi" class="section-title">{t.about}</h2>
-    <p class="about">{t.aboutText}</p>
+  <section id="sobre-mi" class="section" aria-labelledby="h-sobre-mi">
+    <div class="glass panel split">
+      <h2 id="h-sobre-mi" class="section-title">{t.about}</h2>
+      <p class="about">{t.aboutText}</p>
+    </div>
   </section>
 
   <section id="habilidades" class="section" aria-labelledby="h-habilidades">
-    <h2 id="h-habilidades" class="section-title">{t.skills}</h2>
-    <p class="section-note">{t.skillsNote}</p>
-    <dl class="skills">
-      {skills.map((s) => (
-        <div class="skill-group">
-          <dt class="mono">{s.group[lang]}</dt>
-          <dd><ul class="tags">{s.items[lang].map((i) => <li>{i}</li>)}</ul></dd>
-        </div>
-      ))}
-    </dl>
+    <div class="glass panel">
+      <h2 id="h-habilidades" class="section-title">{t.skills}</h2>
+      <p class="section-note">{t.skillsNote}</p>
+      <dl class="skills">
+        {skills.map((s) => (
+          <div class="skill-group">
+            <dt class="mono">{s.group[lang]}</dt>
+            <dd><ul class="tags">{s.items[lang].map((i) => <li>{i}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </section>
 
   <section id="contacto" class="section contact" aria-labelledby="h-contacto">
-    <h2 id="h-contacto" class="section-title">{t.contact}</h2>
-    <p class="contact-text">{t.contactText}</p>
-    <p class="contact-mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
-    <ul class="contact-links">
-      <li><a href={contact.linkedin}>{contact.linkedinLabel}</a></li>
-      <li><a href={contact.github}>github.com/vizarra</a></li>
-    </ul>
+    <div class="glass panel">
+      <h2 id="h-contacto" class="section-title">{t.contact}</h2>
+      <p class="contact-text">{t.contactText}</p>
+      <p class="contact-mail"><a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+      <ul class="contact-links">
+        <li><a href={contact.linkedin}>{contact.linkedinLabel}</a></li>
+        <li><a href={contact.github}>github.com/vizarra</a></li>
+      </ul>
+    </div>
   </section>
 </Base>

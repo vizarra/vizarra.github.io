@@ -7,6 +7,8 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-sans/700.css';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import Network from '../components/Network.astro';
+import Arrow from '../components/Arrow.astro';
 import { ui, contact, type Lang } from '../i18n';
 
 interface Props {
@@ -50,7 +52,8 @@ const alternate = new URL(altPath, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
   </head>
-  <body>
+  <body id="top">
+    <Network />
     <a class="skip" href="#contenido">{t.skip}</a>
     <header class="site-header">
       <div class="wrap header-row">
@@ -74,8 +77,11 @@ const alternate = new URL(altPath, Astro.site);
         </div>
       </div>
     </header>
-    <main id="contenido" class="wrap">
-      <slot />
+    {/* main ocupa todo el ancho y recorta en horizontal lo que entra desde fuera con el scroll */}
+    <main id="contenido">
+      <div class="wrap">
+        <slot />
+      </div>
     </main>
     <footer class="site-footer">
       <div class="wrap footer-row">
@@ -88,5 +94,6 @@ const alternate = new URL(altPath, Astro.site);
         <p class="footer-note">{t.footer}</p>
       </div>
     </footer>
+    <a class="to-top glass" href="#top" aria-label={t.toTop}><Arrow dir="up" /></a>
   </body>
 </html>
