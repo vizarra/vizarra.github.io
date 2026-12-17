@@ -1,7 +1,7 @@
 // Ilumina las conexiones y nodos cercanos al puntero, como una señal que sale de ese punto
 // hacia la derecha (tres capas, en cascada). Solo con ratón y sin reducir movimiento; solo
 // trabaja en el fotograma siguiente a un movimiento del ratón (nada en reposo ni con la pestaña
-// oculta). Las posiciones de los nodos vienen precalculadas en el SVG (data-n, data-e).
+// oculta) y nada con las animaciones pausadas (movimiento.ts). Las posiciones de los nodos vienen precalculadas en el SVG (data-n, data-e).
 const svg = document.querySelector<HTMLElement>('.net');
 if (svg && matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
   const nodos = svg.dataset.n!.split(';').map((t) => t.split(',').map(Number));
@@ -31,7 +31,7 @@ if (svg && matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-mot
     }
   };
   addEventListener('pointermove', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || document.documentElement.classList.contains('sin-movimiento')) return;
     x = e.clientX; y = e.clientY;
     if (!pendiente && !document.hidden) pendiente = requestAnimationFrame(pinta);
   }, { passive: true });

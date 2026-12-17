@@ -1,15 +1,16 @@
 ---
 // Fuentes alojadas en el propio sitio (Fontsource): IBM Plex Sans para el texto
 // y JetBrains Mono para cifras y etiquetas. Solo se descargan los subconjuntos usados.
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-sans/700.css';
+// Las dos son variables: un archivo por familia cubre todos los pesos (antes, 4 de Plex).
+import '@fontsource-variable/ibm-plex-sans';
 import '@fontsource-variable/jetbrains-mono';
+// El subconjunto latino de Plex se precarga: lo usan el nombre (LCP) y todo el texto
+import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Network from '../components/Network.astro';
 import Arrow from '../components/Arrow.astro';
 import { ui, contact, type Lang } from '../i18n';
+import { cvPath } from '../cv';
 
 interface Props {
   lang: Lang;
@@ -19,20 +20,29 @@ interface Props {
   altPath: string;
   /** Para la página 404 */
   noindex?: boolean;
+  /** Sección de la portada a la que pertenece la página (se marca en la navegación) */
+  section?: 'projects' | 'cv';
 }
-const { lang, title, description, altPath, noindex = false } = Astro.props;
+const { lang, title, description, altPath, noindex = false, section } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'es' ? 'en' : 'es';
 const home = lang === 'es' ? '/' : '/en/';
 const pageTitle = title ? `${title} · ${t.htmlTitle}` : t.htmlTitle;
-const links: [string, string][] = [
-  [`${home}#proyectos`, t.projects],
+// El tercer valor es aria-current: 'true' para la sección de la portada en la que está la
+// página (los casos, en «Proyectos») y 'page' para la propia página (el CV)
+const links: [string, string, ('true' | 'page')?][] = [
+  [`${home}#proyectos`, t.projects, section === 'projects' ? 'true' : undefined],
   [`${home}#sobre-mi`, t.about],
   [`${home}#habilidades`, t.skills],
+  [cvPath(lang), t.cv, section === 'cv' ? 'page' : undefined],
   [`${home}#contacto`, t.contact],
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const alternate = new URL(altPath, Astro.site);
+// Imagen para compartir (public/og/, la genera scripts/og.mjs): una por caso y por idioma;
+// la portada y la 404 usan la de la portada
+const caso = Astro.url.pathname.match(/^\/(?:proyectos|en\/projects)\/([^/]+)/)?.[1];
+const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
 ---
 <!doctype html>
 <html lang={lang}>
@@ -44,6 +54,7 @@ const alternate = new URL(altPath, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={alternate} />
+    <link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex" />}
@@ -51,6 +62,12 @@ const alternate = new URL(altPath, Astro.site);
     <meta property="og:description" content={description ?? t.description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body id="top">
     <Network />
@@ -60,17 +77,23 @@ const alternate = new URL(altPath, Astro.site);
         <a class="brand" href={home}><span class="brand-mark mono" aria-hidden="true">vz</span> {t.name}</a>
         <nav class="nav-wide" aria-label={t.nav}>
           <ul class="nav">
-            {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+            {links.map(([href, label, actual]) => <li><a href={href} aria-current={actual}>{label}</a></li>)}
           </ul>
         </nav>
         <div class="header-end">
+          {/* Pausa de la red y la curva (WCAG 2.2.2). Oculto hasta que movimiento.ts sabe que hay
+              algo moviéndose: sin JavaScript, en móvil o con movimiento reducido no hace falta */}
+          <button class="icon-btn motion-toggle" type="button" aria-pressed="false" aria-label={t.pauseMotion} title={t.pauseMotion} hidden>
+            <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 3v10M11.5 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+            <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+          </button>
           <a class="lang mono" href={altPath} hreflang={other} lang={other} aria-label={t.otherLangLabel}>{other.toUpperCase()}</a>
           {/* En móvil, el menú se pliega en un <details>: funciona sin JavaScript y con teclado */}
           <details class="menu">
             <summary>{t.menu}</summary>
             <nav aria-label={t.nav}>
               <ul class="menu-list">
-                {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+                {links.map(([href, label, actual]) => <li><a href={href} aria-current={actual}>{label}</a></li>)}
               </ul>
             </nav>
           </details>
@@ -93,7 +116,8 @@ const alternate = new URL(altPath, Astro.site);
         </p>
         <p class="footer-note">{t.footer}</p>
       </div>
+      {/* Dentro del pie para que esté en un landmark; es position: fixed, así que se ve igual */}
+      <a class="to-top" href="#top" aria-label={t.toTop}><Arrow dir="up" /></a>
     </footer>
-    <a class="to-top" href="#top" aria-label={t.toTop}><Arrow dir="up" /></a>
   </body>
 </html>

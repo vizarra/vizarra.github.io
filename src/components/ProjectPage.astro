@@ -22,7 +22,7 @@ const sola = d.gallery.length === 1; // una sola captura ocupa todo el ancho
 // Cifras destacadas que cita cada logro, para que «Cómo se ha medido» diga de qué cifra habla
 const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => h.value);
 ---
-<Base lang={lang} title={title} description={c.tagline} altPath={projectPath(other, project.id)}>
+<Base lang={lang} title={title} description={c.tagline} altPath={projectPath(other, project.id)} section="projects">
   <article class="project card panel">
     <p class="back"><a href={`${homePath(lang)}#proyectos`}><Arrow dir="left" /> {t.back}</a></p>
     <header class="project-head">
@@ -32,6 +32,7 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
           {d.private && <span class="badge">{t.privateCode}</span>}
         </div>
         <p class="repo-name mono"><span class="visually-hidden">{t.repoOf}: </span>{d.repoName}</p>
+        <p class="project-context">{t.projectContext}</p>
       </div>
       <p class="pitch">{c.tagline}</p>
       <ul class="tags" aria-label={t.stack}>{d.stack.map((s) => <li>{s}</li>)}</ul>
@@ -49,7 +50,7 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
         <div class="figure">
           <dt>{h.label}</dt>
           <dd>
-            <span class="mono">{h.value}</span><a class="cite mono" href={`#medida-${h.ref}`} aria-label={`${t.source}: ${h.value}`}>[{h.ref}]</a>
+            <span class="mono">{h.value}</span><a class="cite mono" href={`#medida-${h.ref}`}><span class="visually-hidden">{t.note} </span>[{h.ref}]<span class="visually-hidden">: {t.howMeasured}</span></a>
           </dd>
         </div>
       ))}
@@ -67,7 +68,7 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
       <h2>{t.achievements}</h2>
       <ol class="results">
         {c.achievements.map((a, i) => (
-          <li id={`resultado-${i + 1}`}>{a.text} <a class="cite mono" href={`#medida-${i + 1}`} aria-label={`${t.howMeasured} (${i + 1})`}>[{i + 1}]</a></li>
+          <li id={`resultado-${i + 1}`}>{a.text} <a class="cite mono" href={`#medida-${i + 1}`}><span class="visually-hidden">{t.note} </span>[{i + 1}]<span class="visually-hidden">: {t.howMeasured}</span></a></li>
         ))}
       </ol>
 
