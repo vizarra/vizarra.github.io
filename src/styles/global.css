@@ -96,11 +96,6 @@ main { overflow-x: clip; }
 .lang { display: inline-grid; place-items: center; min-width: 2.25rem; min-height: 2.25rem; font-size: var(--fs-xs); color: var(--muted); text-decoration: none; border: 1px solid var(--border); border-radius: 8px; }
 .lang:hover { color: var(--text); border-color: var(--accent); }
 /* Botón de pausa de las animaciones: mismo aspecto que el cambio de idioma */
-.icon-btn { display: inline-grid; place-items: center; min-width: 2.25rem; min-height: 2.25rem; padding: 0; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
-.icon-btn:hover { color: var(--text); border-color: var(--accent); }
-.icon-btn[hidden] { display: none; }
-.motion-toggle .i-play, .motion-toggle[aria-pressed='true'] .i-pause { display: none; }
-.motion-toggle[aria-pressed='true'] .i-play { display: block; }
 .menu { display: none; position: relative; }
 .menu summary {
   display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 2.25rem; padding: 0 var(--sp-3);
@@ -354,8 +349,6 @@ main { overflow-x: clip; }
   animation-duration: var(--signal-dur); animation-timing-function: linear; animation-iteration-count: infinite;
 }
 @media (prefers-reduced-motion: reduce) { .net-signal { display: none; } }
-/* Pausadas desde el botón de la cabecera (movimiento.ts): las señales se quedan donde están */
-.sin-movimiento .net-signal { animation-play-state: paused; }
 
 /* ---------- Curva de Lissajous (sello de la cabecera) ---------- */
 .lissajous { position: absolute; right: 0; top: 50%; width: var(--curve-size); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; }

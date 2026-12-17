@@ -83,12 +83,6 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
           </ul>
         </nav>
         <div class="header-end">
-          {/* Pausa de la red y la curva (WCAG 2.2.2). Oculto hasta que movimiento.ts sabe que hay
-              algo moviéndose: sin JavaScript, en móvil o con movimiento reducido no hace falta */}
-          <button class="icon-btn motion-toggle" type="button" aria-pressed="false" aria-label={t.pauseMotion} title={t.pauseMotion} hidden>
-            <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.5 3v10M11.5 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
-            <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.2v9.6L12.8 8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
-          </button>
           <a class="lang mono" href={altPath} hreflang={other} lang={other} aria-label={t.otherLangLabel}>{other.toUpperCase()}</a>
           {/* En móvil, el menú se pliega en un <details>: funciona sin JavaScript y con teclado */}
           <details class="menu">
