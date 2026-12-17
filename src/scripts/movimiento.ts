@@ -1,6 +1,6 @@
 // Pausa de las animaciones automáticas (WCAG 2.2.2): las señales de la red del fondo y la curva
 // de Lissajous se mueven sin fin, así que hace falta un control para pararlas.
-// - El botón (en el pie) solo aparece cuando algo se mueve: pantalla ancha (en móvil no hay señales ni
+// - El botón (abajo a la derecha, junto a «volver arriba») solo aparece cuando algo se mueve: pantalla ancha (en móvil no hay señales ni
 //   curva) y sin «reducir movimiento» (que ya lo para todo desde CSS).
 // - Pausado, <html> lleva .sin-movimiento: el CSS congela las señales y lissajous.ts deja de
 //   redibujar. La elección se guarda para las demás páginas y visitas.
@@ -11,8 +11,7 @@ const CLAVE = 'movimiento';
 const guardado = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
 const aplicar = (pausado: boolean) => {
   html.classList.toggle('sin-movimiento', pausado);
-  // el texto dice lo que hará el botón (sin aria-pressed, que con un texto que cambia confunde)
-  if (btn) btn.textContent = pausado ? btn.dataset.reanudar! : btn.dataset.pausar!;
+  btn?.setAttribute('aria-pressed', String(pausado));
   document.dispatchEvent(new Event('movimiento'));
 };
 aplicar(guardado() === 'pausado');

@@ -95,7 +95,6 @@ main { overflow-x: clip; }
 .header-end { display: flex; align-items: center; gap: var(--sp-2); }
 .lang { display: inline-grid; place-items: center; min-width: 2.25rem; min-height: 2.25rem; font-size: var(--fs-xs); color: var(--muted); text-decoration: none; border: 1px solid var(--border); border-radius: 8px; }
 .lang:hover { color: var(--text); border-color: var(--accent); }
-/* Botón de pausa de las animaciones: mismo aspecto que el cambio de idioma */
 .menu { display: none; position: relative; }
 .menu summary {
   display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 2.25rem; padding: 0 var(--sp-3);
@@ -122,22 +121,17 @@ main { overflow-x: clip; }
 .site-footer { border-top: 1px solid var(--card-border); margin-top: var(--sp-9); background: var(--card); color: var(--muted); font-size: var(--fs-s); }
 .footer-row { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); align-items: center; justify-content: space-between; padding-block: var(--sp-6); }
 .footer-row p { margin: 0; }
-.footer-start { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-4); }
-/* Pausa de las animaciones: texto pequeño, sin aspecto de botón hasta pasar por encima */
-.motion-toggle { font: inherit; font-size: var(--fs-xs); color: var(--muted); background: none; border: 0; padding: var(--sp-2) 0; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; cursor: pointer; }
-.motion-toggle:hover { color: var(--text); text-decoration-color: currentColor; }
-.motion-toggle[hidden] { display: none; }
 .footer-links { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 .footer-links a { display: inline-block; padding-block: var(--sp-1); }
-.footer-links .icon-link { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 8px; color: var(--muted); }
-.footer-links .icon-link:hover { color: var(--accent); background: var(--accent-soft); }
+.footer-links .icon-link { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border-radius: 8px; color: var(--accent); transition: background-color 0.2s ease, translate 0.2s ease; }
+.footer-links .icon-link:hover { background: var(--accent-soft); }
 
 /* ---------- Botones y etiquetas ---------- */
 .actions { list-style: none; display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-6) 0 0; padding: 0; }
 .btn {
   display: inline-block; padding: var(--sp-3) var(--sp-4); border-radius: 9px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); font-weight: 600; font-size: var(--fs-s); text-decoration: none;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition: border-color 0.15s, background-color 0.15s, translate 0.2s ease, box-shadow 0.2s ease;
 }
 .btn:hover { border-color: var(--accent); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -431,30 +425,39 @@ main { overflow-x: clip; }
   .net-signal { display: none; }   /* red estática en móvil */
 }
 
-/* ---------- Volver arriba ----------
-   Enlace a #top, sin JavaScript para funcionar. Con JavaScript (montaje.ts): oculto mientras la
-   cabecera está cerca (.arriba). En pantallas estrechas solo aparece al llegar al pie (.final),
-   sobre el hueco que el pie le reserva, para no tapar contenido. */
-.to-top {
+/* ---------- Botones flotantes: pausa y volver arriba ----------
+   «Volver arriba» es un enlace a #top, sin JavaScript para funcionar. Con JavaScript (montaje.ts):
+   oculto mientras la cabecera está cerca (.arriba). En pantallas estrechas solo aparece al llegar
+   al pie (.final), sobre el hueco que el pie le reserva, para no tapar contenido.
+   La pausa (solo en pantallas anchas) va a su izquierda; cuando «volver arriba» está oculto,
+   se desliza a la esquina para no dejar un hueco. */
+.float-btn {
+  --tam: 44px;
   position: fixed; z-index: 30;
   right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
-  width: 44px; height: 44px; display: grid; place-items: center;
-  border-radius: 50%; color: var(--text); font-size: 1.2rem; text-decoration: none;
+  width: var(--tam); height: var(--tam); display: grid; place-items: center; padding: 0;
+  border-radius: 50%; color: var(--text); font-size: 1.2rem; text-decoration: none; cursor: pointer;
   background: var(--card); border: 1px solid var(--card-border);
   box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.35);
-  transition: opacity 0.3s ease, visibility 0.3s, transform 0.3s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: opacity 0.3s ease, visibility 0.3s, transform 0.3s ease, translate 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.to-top:hover { border-color: var(--accent); color: var(--accent); }
-.to-top:focus-visible { outline-offset: 4px; border-radius: 50%; }
+.float-btn:hover { border-color: var(--accent); color: var(--accent); }
+.float-btn:focus-visible { outline-offset: 4px; border-radius: 50%; }
+.motion-toggle { right: calc(max(1rem, env(safe-area-inset-right)) + var(--tam) + var(--sp-2)); color: var(--muted); }
+.motion-toggle[hidden] { display: none; }
+.motion-toggle .i-play, .motion-toggle[aria-pressed='true'] .i-pause { display: none; }
+.motion-toggle[aria-pressed='true'] .i-play { display: block; }
 .arriba .to-top { opacity: 0; visibility: hidden; transform: translateY(10px); }
+.arriba .motion-toggle { transform: translateX(calc(var(--tam) + var(--sp-2))); }
 @media (max-width: 80rem) {
   html:not(.final) .to-top { opacity: 0; visibility: hidden; transform: translateY(10px); }
-  .to-top { width: 40px; height: 40px; font-size: 1.1rem; }
+  html:not(.final) .motion-toggle { transform: translateX(calc(var(--tam) + var(--sp-2))); }
+  .float-btn { --tam: 40px; font-size: 1.1rem; }
 }
 @media (max-width: 80rem) { .site-footer { padding-bottom: var(--sp-8); } }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: opacity 0.2s, visibility 0.2s; } .arriba .to-top, html:not(.final) .to-top { transform: none; } }
 
-@media print { .net, .lissajous, .to-top { display: none; } }
+@media print { .net, .lissajous, .float-btn { display: none; } }
 
 /* ---------- CV (/cv) ----------
    Mismo contenido que el PDF. Con JavaScript (cv.ts pone .cv-interactivo), cada habilidad usada
@@ -529,3 +532,20 @@ main { overflow-x: clip; }
 .cv-status:empty { display: none; }
 .cv-entry { scroll-margin-top: var(--sp-5); }
 .cv-entry:focus { outline: none; }
+
+/* ---------- Animaciones al pasar el ratón ----------
+   Sutiles (2 px, 0,2 s) y solo con ratón y sin «reducir movimiento». Usan la propiedad translate
+   para no chocar con los transform que ya ocultan o deslizan algunos elementos. */
+.nav a { position: relative; }
+.nav a:not([aria-current])::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0.35rem; height: 2px; border-radius: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease;
+}
+.brand-mark, .lang, .copy-mail, .cv-skill { transition: translate 0.2s ease, rotate 0.25s ease, border-color 0.15s, color 0.15s; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nav a:not([aria-current]):hover::after { transform: scaleX(1); }
+  .brand:hover .brand-mark { rotate: -8deg; }
+  .lang:hover, .btn:hover, .float-btn:hover, .footer-links .icon-link:hover, .cv-interactivo .cv-skill:hover { translate: 0 -2px; }
+  .btn:hover { box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .btn:active, .float-btn:active, .lang:active, .footer-links .icon-link:active { translate: 0 0; transition-duration: 0.05s; }
+}

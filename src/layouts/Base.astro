@@ -104,13 +104,7 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
     </main>
     <footer class="site-footer">
       <div class="wrap footer-row">
-        <p class="footer-start">
-          <span>© 2026 {t.name}</span>
-          {/* Pausa de la red y la curva (WCAG 2.2.2), discreta en el pie. Oculta hasta que
-              movimiento.ts sabe que hay algo moviéndose: sin JavaScript, en móvil o con
-              movimiento reducido no hace falta */}
-          <button class="motion-toggle" type="button" data-pausar={t.pauseMotion} data-reanudar={t.resumeMotion} hidden>{t.pauseMotion}</button>
-        </p>
+        <p>© 2026 {t.name}</p>
         <p class="footer-links">
           <a class="icon-link" href={`mailto:${contact.email}`} aria-label={t.email} title={t.email}><Icon name="mail" size={20} /></a>
           <a class="icon-link" href={contact.linkedin} aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" size={20} /></a>
@@ -118,7 +112,14 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
         </p>
       </div>
       {/* Dentro del pie para que esté en un landmark; es position: fixed, así que se ve igual */}
-      <a class="to-top" href="#top" aria-label={t.toTop}><Arrow dir="up" /></a>
+      {/* Pausa de la red y la curva (WCAG 2.2.2), junto a «volver arriba». Oculta hasta que
+          movimiento.ts sabe que hay algo moviéndose: sin JavaScript, en móvil o con movimiento
+          reducido no hace falta */}
+      <button class="float-btn motion-toggle" type="button" aria-pressed="false" aria-label={t.pauseMotion} title={t.pauseMotion} hidden>
+        <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></svg>
+        <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.4v9.2L12.6 8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" /></svg>
+      </button>
+      <a class="float-btn to-top" href="#top" aria-label={t.toTop}><Arrow dir="up" /></a>
     </footer>
   </body>
 </html>
