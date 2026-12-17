@@ -10,6 +10,7 @@ import '../styles/global.css';
 import Network from '../components/Network.astro';
 import Arrow from '../components/Arrow.astro';
 import { ui, contact, type Lang } from '../i18n';
+import { cvPath } from '../cv';
 
 interface Props {
   lang: Lang;
@@ -20,17 +21,20 @@ interface Props {
   /** Para la página 404 */
   noindex?: boolean;
   /** Sección de la portada a la que pertenece la página (se marca en la navegación) */
-  section?: 'projects';
+  section?: 'projects' | 'cv';
 }
 const { lang, title, description, altPath, noindex = false, section } = Astro.props;
 const t = ui[lang];
 const other: Lang = lang === 'es' ? 'en' : 'es';
 const home = lang === 'es' ? '/' : '/en/';
 const pageTitle = title ? `${title} · ${t.htmlTitle}` : t.htmlTitle;
-const links: [string, string, boolean?][] = [
-  [`${home}#proyectos`, t.projects, section === 'projects'],
+// El tercer valor es aria-current: 'true' para la sección de la portada en la que está la
+// página (los casos, en «Proyectos») y 'page' para la propia página (el CV)
+const links: [string, string, ('true' | 'page')?][] = [
+  [`${home}#proyectos`, t.projects, section === 'projects' ? 'true' : undefined],
   [`${home}#sobre-mi`, t.about],
   [`${home}#habilidades`, t.skills],
+  [cvPath(lang), t.cv, section === 'cv' ? 'page' : undefined],
   [`${home}#contacto`, t.contact],
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -73,7 +77,7 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
         <a class="brand" href={home}><span class="brand-mark mono" aria-hidden="true">vz</span> {t.name}</a>
         <nav class="nav-wide" aria-label={t.nav}>
           <ul class="nav">
-            {links.map(([href, label, actual]) => <li><a href={href} aria-current={actual ? 'true' : undefined}>{label}</a></li>)}
+            {links.map(([href, label, actual]) => <li><a href={href} aria-current={actual}>{label}</a></li>)}
           </ul>
         </nav>
         <div class="header-end">
@@ -89,7 +93,7 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
             <summary>{t.menu}</summary>
             <nav aria-label={t.nav}>
               <ul class="menu-list">
-                {links.map(([href, label, actual]) => <li><a href={href} aria-current={actual ? 'true' : undefined}>{label}</a></li>)}
+                {links.map(([href, label, actual]) => <li><a href={href} aria-current={actual}>{label}</a></li>)}
               </ul>
             </nav>
           </details>

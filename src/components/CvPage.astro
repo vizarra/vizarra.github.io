@@ -1,0 +1,97 @@
+---
+// Página del CV: el mismo contenido que el PDF, pero conectado con la web.
+// - Cada habilidad usada en alguna entrada es un botón que resalta dónde se usó (scripts/cv.ts);
+//   sin JavaScript se lee como una lista normal.
+// - Las entradas con caso en el portfolio enlazan a él.
+// - El PDF descargable se genera desde esta misma página (scripts/cv-pdf.mjs, estilos @media print).
+// El teléfono del CV no se publica.
+import Base from '../layouts/Base.astro';
+import pdfInfo from '../cv-pdf.json';
+import Arrow from './Arrow.astro';
+import { ui, contact, projectPath, type Lang } from '../i18n';
+import { cvSkills, cvRole, cvPlace, cvProfile, cvExperience, cvProjects, cvEducation, cvLanguages, cvPdf, cvPath, type CvEntry } from '../cv';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+
+// Formato, páginas y tamaño del PDF (NAV-6: se dicen antes de descargar). Los anota
+// scripts/cv-pdf.mjs al generarlo, en cv-pdf.json
+const meta = pdfInfo[lang];
+const pdfMeta = `PDF, ${t.cvPages(meta.pages)}, ${meta.kb} KB`;
+
+const used = new Set([...cvExperience, ...cvProjects, ...cvEducation].flatMap((e) => e.skills));
+const sections: [string, string, CvEntry[]][] = [
+  ['cv-experiencia', t.cvExperience, cvExperience],
+  ['cv-proyectos', t.cvProjects, cvProjects],
+  ['cv-formacion', t.cvEducation, cvEducation],
+];
+---
+<Base lang={lang} title={t.cvTitle} description={t.cvDescription} altPath={cvPath(other)} section="cv">
+  <article class="cv card panel" data-status-one={t.cvStatusOne} data-status-many={t.cvStatusMany} data-status-none={t.cvStatusNone}>
+    <header class="cv-head">
+      <h1>{t.name}</h1>
+      <p class="role">{cvRole[lang]}</p>
+      <p class="cv-contact">
+        <span>{cvPlace[lang]}</span>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={contact.linkedin}>{contact.linkedinLabel}</a>
+        <a href={contact.github}>github.com/vizarra</a>
+      </p>
+      <ul class="actions cv-actions">
+        <li><a class="btn btn-primary" href={cvPdf(lang)} download>{t.cvDownload} <span class="btn-meta">({pdfMeta})</span></a></li>
+      </ul>
+    </header>
+
+    <section class="cv-section" aria-labelledby="cv-perfil">
+      <h2 id="cv-perfil">{t.cvProfile}</h2>
+      <p class="cv-profile">{cvProfile[lang]}</p>
+    </section>
+
+    <section class="cv-section" aria-labelledby="cv-habilidades">
+      <h2 id="cv-habilidades">{t.cvSkills}</h2>
+      <p class="cv-hint" id="cv-pista">{t.cvHint}</p>
+      <dl class="cv-skills">
+        {cvSkills.map((g) => (
+          <div class="cv-skill-group">
+            <dt>{g.group[lang]}</dt>
+            <dd>
+              <ul class="tags">
+                {g.items.map((i) => used.has(i.id)
+                  ? <li class="cv-skill-item"><button type="button" class="cv-skill" data-skill={i.id} aria-pressed="false" aria-describedby="cv-pista">{i.label[lang]}</button></li>
+                  : <li>{i.label[lang]}</li>)}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p class="cv-status" role="status"></p>
+    </section>
+
+    {sections.map(([id, title, entries]) => (
+      <section class="cv-section" aria-labelledby={id}>
+        <h2 id={id}>{title}</h2>
+        <ol class="cv-list">
+          {entries.map((e, i) => (
+            <li class="cv-entry" id={`${id}-${i + 1}`} data-skills={e.skills.join(' ')} tabindex="-1">
+              <h3>{e.title[lang]}</h3>
+              {e.org && <p class="cv-org">{e.org[lang]}</p>}
+              {e.when && <p class="cv-when">{e.when[lang]}</p>}
+              {e.bullets && <ul class="cv-bullets">{e.bullets[lang].map((b) => <li>{b}</li>)}</ul>}
+              {e.project && (
+                <p class="cv-case"><a href={projectPath(lang, e.project)}>{t.cvCase}<span class="visually-hidden">: {e.title[lang]}</span> <Arrow /></a></p>
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <section class="cv-section" aria-labelledby="cv-idiomas">
+      <h2 id="cv-idiomas">{t.cvLanguages}</h2>
+      <p>{cvLanguages[lang]}</p>
+    </section>
+  </article>
+</Base>
+<script>import '../scripts/cv';</script>

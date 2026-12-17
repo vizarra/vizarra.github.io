@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import ProjectRow from './ProjectRow.astro';
 import Lissajous from './Lissajous.astro';
 import { ui, skills, contact, type Lang } from '../i18n';
+import { cvPath } from '../cv';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -19,6 +20,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       <p class="pitch">{t.pitch}</p>
       <ul class="actions">
         <li><a class="btn btn-primary" href="#proyectos">{t.projects}</a></li>
+        <li><a class="btn" href={cvPath(lang)}>{t.cv}</a></li>
         <li><a class="btn" href={contact.github}>GitHub</a></li>
         <li><a class="btn" href={contact.linkedin}>LinkedIn</a></li>
         <li><a class="btn" href={`mailto:${contact.email}`}>{t.email}</a></li>
@@ -64,6 +66,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
       <ul class="contact-links">
         <li><a href={contact.linkedin}>{contact.linkedinLabel}</a></li>
         <li><a href={contact.github}>github.com/vizarra</a></li>
+        <li><a href={cvPath(lang)}>{t.cvTitle}</a></li>
       </ul>
     </div>
   </section>

@@ -459,3 +459,77 @@ main { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .to-top { transition: opacity 0.2s, visibility 0.2s; } .arriba .to-top, html:not(.final) .to-top { transform: none; } }
 
 @media print { .net, .lissajous, .to-top { display: none; } }
+
+/* ---------- CV (/cv) ----------
+   Mismo contenido que el PDF. Con JavaScript (cv.ts pone .cv-interactivo), cada habilidad usada
+   en alguna entrada es un botón que resalta dónde se usó (.cv-filtrando y .cv-coincide). */
+.cv { margin-top: var(--sp-6); }
+.cv-head { display: flex; flex-direction: column; gap: var(--sp-2); padding-bottom: var(--sp-5); border-bottom: 1px solid var(--border); }
+.cv-head h1 { font-size: clamp(2.3rem, 6vw, var(--fs-3xl)); letter-spacing: -0.03em; margin: 0; }
+.cv-head .role { margin: 0; }
+.cv-contact { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin: var(--sp-2) 0 0; color: var(--muted); }
+.cv-contact a { overflow-wrap: anywhere; }
+.cv-actions { margin-top: var(--sp-3); }
+.btn-meta { font-weight: 400; }
+.cv-section { max-width: 50rem; }
+.cv-section h2 { font-size: var(--fs-l); margin: var(--sp-7) 0 var(--sp-4); }
+.cv-profile { margin: 0; max-width: 38rem; }
+.cv-hint { display: none; margin: 0 0 var(--sp-4); color: var(--muted); font-size: var(--fs-s); }
+.cv-interactivo .cv-hint { display: block; }
+.cv-skills { display: grid; gap: var(--sp-4); margin: 0; }
+.cv-skill-group { display: grid; grid-template-columns: minmax(10rem, 14rem) 1fr; gap: var(--sp-2) var(--sp-5); align-items: baseline; }
+.cv-skill-group dt { font-size: var(--fs-s); font-weight: 600; }
+.cv-skill-group dd { margin: 0; }
+.cv-skills .tags li { font-family: var(--sans); font-size: var(--fs-s); background: none; border: 1px solid var(--border); color: var(--muted); }
+/* Las que tienen dónde verse: etiqueta con el fondo de acento; sin JavaScript, texto normal */
+.cv-skills .tags .cv-skill-item { padding: 0; border: 0; background: none; }
+.cv-skill { font: 500 var(--fs-s)/1.4 var(--sans); padding: var(--sp-1) var(--sp-2); border-radius: 6px; border: 1px solid transparent; background: var(--accent-soft); color: var(--text); }
+.cv-interactivo .cv-skill { cursor: pointer; }
+.cv-interactivo .cv-skill:hover { border-color: var(--accent); }
+.cv-skill[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }
+.cv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-5); }
+.cv-entry { position: relative; padding-left: var(--sp-5); border-left: 2px solid var(--border); transition: background-color 0.2s ease, border-color 0.2s ease; }
+.cv-entry h3 { font-size: var(--fs-m); margin: 0; }
+.cv-org { margin: 0; font-weight: 500; }
+.cv-when { margin: 0; font-size: var(--fs-s); color: var(--muted); }
+.cv-bullets { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); display: grid; gap: var(--sp-1); list-style: disc; }
+.cv-case { margin: var(--sp-2) 0 0; font-weight: 600; }
+.cv-case a { display: inline-flex; align-items: center; gap: var(--sp-1); text-decoration: none; }
+.cv-case a:hover { text-decoration: underline; }
+/* Resaltar sin atenuar el resto: el texto de todas las entradas mantiene su contraste */
+.cv-filtrando .cv-coincide { border-left-color: var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; padding-block: var(--sp-2); }
+@media (prefers-reduced-motion: reduce) { .cv-entry { transition: none; } }
+@media (max-width: 40rem) { .cv-skill-group { grid-template-columns: 1fr; } }
+
+/* PDF del CV (scripts/cv-pdf.mjs): solo el contenido, en A4 y en dos páginas como máximo */
+@media print {
+  @page { size: A4; margin: 13mm 15mm; }
+  .site-header, .site-footer, .skip, .cv-actions, .cv-hint, .cv-case, .cv-status { display: none !important; }
+  body { background: #fff; color: #15181b; font-size: 10pt; line-height: 1.4; }
+  main .wrap { max-width: none; padding: 0; }
+  .cv.card { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+  .cv-head { gap: 1mm; padding-bottom: 3mm; }
+  .cv-head h1 { font-size: 22pt; }
+  .cv-head .role { font-size: 12pt; }
+  .cv-contact { margin: 0; gap: 0 5mm; font-size: 9.5pt; }
+  .cv-contact a { color: inherit; text-decoration: none; }
+  .cv-section { max-width: none; }
+  .cv-section h2 { font-size: 11.5pt; margin: 4mm 0 1.5mm; color: #0f766e; text-transform: uppercase; letter-spacing: 0.04em; break-after: avoid; }
+  .cv-profile { max-width: none; }
+  .cv-skills { gap: 1mm; }
+  .cv-skill-group { grid-template-columns: 52mm 1fr; gap: 0 3mm; }
+  .cv-skill-group dt, .cv-skills .tags li, .cv-skill { font-size: 9.5pt; }
+  .cv-skills .tags { gap: 0; }
+  .cv-skills .tags li, .cv-skill { padding: 0; border: 0; background: none; color: inherit; font-weight: 400; }
+  .cv-skills .tags li:not(:last-child)::after { content: ',\00a0'; }
+  .cv-list { gap: 2.5mm; }
+  .cv-entry { padding: 0 !important; border: 0; break-inside: avoid; background: none !important; }
+  .cv-entry h3 { font-size: 10.5pt; }
+  .cv-org, .cv-when { font-size: 9.5pt; display: inline; }
+  .cv-org + .cv-when::before { content: ' · '; }
+  .cv-bullets { margin-top: 0.5mm; gap: 0; padding-left: 5mm; list-style: disc; }
+}
+.cv-status { margin: var(--sp-4) 0 0; font-size: var(--fs-s); }
+.cv-status:empty { display: none; }
+.cv-entry { scroll-margin-top: var(--sp-5); }
+.cv-entry:focus { outline: none; }
