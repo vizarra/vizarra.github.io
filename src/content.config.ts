@@ -23,6 +23,8 @@ const idioma = z.object({
     .max(3),
   decision: z.object({ title: z.string(), body: z.array(z.string()) }).optional(),
   limits: z.array(z.string()).default([]),
+  // Lo que hace falta para el siguiente paso; se dice como plan, no como hecho
+  next: z.array(z.string()).default([]),
 });
 
 const projects = defineCollection({

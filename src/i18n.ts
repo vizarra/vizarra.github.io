@@ -26,6 +26,7 @@ export const ui = {
     achievements: 'Resultados',
     decision: 'Decisión técnica',
     limits: 'Límites',
+    next: 'Siguiente versión',
     gallery: 'Capturas',
     architecture: 'Arquitectura',
     stack: 'Stack',
@@ -67,6 +68,7 @@ export const ui = {
     achievements: 'Results',
     decision: 'Technical decision',
     limits: 'Limits',
+    next: 'Next version',
     gallery: 'Screenshots',
     architecture: 'Architecture',
     stack: 'Stack',
@@ -102,18 +104,18 @@ export const skills: { group: Record<Lang, string>; items: Record<Lang, string[]
   {
     group: { es: 'Backend', en: 'Backend' },
     items: {
-      es: ['Node.js', 'NestJS', 'Express', 'Rust', 'Python', 'APIs REST', 'OpenAPI', 'Server-Sent Events'],
-      en: ['Node.js', 'NestJS', 'Express', 'Rust', 'Python', 'REST APIs', 'OpenAPI', 'Server-Sent Events'],
+      es: ['Node.js', 'NestJS', 'Express', 'PHP', 'Laravel', 'Java', 'Rust', 'Python', 'APIs REST', 'OpenAPI', 'Server-Sent Events'],
+      en: ['Node.js', 'NestJS', 'Express', 'PHP', 'Laravel', 'Java', 'Rust', 'Python', 'REST APIs', 'OpenAPI', 'Server-Sent Events'],
     },
-    projects: ['horapp', 'cv-tailor-bot', 'monitor-uso-claude', 'lol-worlds-predictor'],
+    projects: ['horapp', 'aprende-a-programar', 'cv-tailor-bot', 'monitor-uso-claude', 'lol-worlds-predictor'],
   },
   {
     group: { es: 'Bases de datos', en: 'Databases' },
     items: {
-      es: ['PostgreSQL', 'Row-Level Security', 'Prisma', 'Migraciones SQL'],
-      en: ['PostgreSQL', 'Row-Level Security', 'Prisma', 'SQL migrations'],
+      es: ['PostgreSQL', 'Row-Level Security', 'Prisma', 'Migraciones SQL', 'SQLite', 'JDBC'],
+      en: ['PostgreSQL', 'Row-Level Security', 'Prisma', 'SQL migrations', 'SQLite', 'JDBC'],
     },
-    projects: ['horapp'],
+    projects: ['horapp', 'aprende-a-programar'],
   },
   {
     group: { es: 'Datos y modelos', en: 'Data and models' },
@@ -133,15 +135,15 @@ export const skills: { group: Record<Lang, string>; items: Record<Lang, string[]
   },
   {
     group: { es: 'Frontend y escritorio', en: 'Frontend and desktop' },
-    items: { es: ['React', 'TypeScript', 'Vite', 'Tauri 2'], en: ['React', 'TypeScript', 'Vite', 'Tauri 2'] },
-    projects: ['cv-tailor-bot', 'monitor-uso-claude'],
+    items: { es: ['React', 'Vue', 'Inertia', 'TypeScript', 'Vite', 'Tauri 2'], en: ['React', 'Vue', 'Inertia', 'TypeScript', 'Vite', 'Tauri 2'] },
+    projects: ['cv-tailor-bot', 'aprende-a-programar', 'monitor-uso-claude'],
   },
   {
     group: { es: 'Calidad y entrega', en: 'Quality and delivery' },
     items: {
-      es: ['Jest', 'pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'Docker Compose', 'GitHub Actions', 'Releases multiplataforma'],
-      en: ['Jest', 'pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'Docker Compose', 'GitHub Actions', 'Cross-platform releases'],
+      es: ['Jest', 'PHPUnit', 'pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'Docker', 'Docker Compose', 'GitHub Actions', 'Releases multiplataforma'],
+      en: ['Jest', 'PHPUnit', 'pytest', 'node:test', 'supertest', 'cargo test', 'ruff', 'ESLint', 'clippy', 'Docker', 'Docker Compose', 'GitHub Actions', 'Cross-platform releases'],
     },
-    projects: ['horapp', 'lol-worlds-predictor', 'cv-tailor-bot', 'monitor-uso-claude'],
+    projects: ['horapp', 'aprende-a-programar', 'lol-worlds-predictor', 'cv-tailor-bot', 'monitor-uso-claude'],
   },
 ];

@@ -91,6 +91,13 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
           <ul>{c.limits.map((l) => <li>{l}</li>)}</ul>
         </>
       )}
+
+      {c.next.length > 0 && (
+        <>
+          <h2>{t.next}</h2>
+          <ul>{c.next.map((n) => <li>{n}</li>)}</ul>
+        </>
+      )}
     </div>
 
     {d.gallery.length > 0 && (
