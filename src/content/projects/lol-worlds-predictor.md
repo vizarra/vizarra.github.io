@@ -1,6 +1,9 @@
 ---
 order: 2
-title: lol-worlds-predictor
+title:
+  es: Predictor de Worlds (League of Legends)
+  en: Worlds predictor (League of Legends)
+repoName: lol-worlds-predictor
 stack: [Python, DuckDB, pandas, scikit-learn, pytest, GitHub Actions]
 repo: https://github.com/vizarra/lol-worlds-predictor
 cover: ../../assets/lol-worlds-predictor/escaparate.png
@@ -19,8 +22,10 @@ es:
   highlights:
     - value: "72,1 %"
       label: "acierto por serie, frente al 69,9 % de «gana la región más fuerte» (219 series)"
+      ref: 2
     - value: "65,4 %"
       label: "acierto por partida en internacionales 2023–2025 (532 partidas)"
+      ref: 1
   tagline: Predice partidas y series internacionales de League of Legends y elige los picks del Pick'Em de Worlds, con un modelo Bradley–Terry que estima la fuerza de cada liga.
   achievements:
     - text: "Acierta el 65,4 % de las partidas internacionales de 2023–2025, frente al 63,9 % de la regla «gana la región más fuerte» y el 55,6 % de Elo (532 partidas)."
@@ -43,8 +48,10 @@ en:
   highlights:
     - value: "72.1 %"
       label: "series accuracy, against 69.9 % for “the strongest region wins” (219 series)"
+      ref: 2
     - value: "65.4 %"
       label: "game accuracy on 2023–2025 international events (532 games)"
+      ref: 1
   tagline: Predicts international League of Legends games and series and picks the Worlds Pick'Em, with a Bradley–Terry model that estimates each league's strength.
   achievements:
     - text: "Gets 65.4 % of 2023–2025 international games right, against 63.9 % for the “strongest region wins” rule and 55.6 % for Elo (532 games)."

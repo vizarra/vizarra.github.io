@@ -1,6 +1,9 @@
 ---
 order: 3
-title: CV Tailor Bot
+title:
+  es: CV Tailor Bot
+  en: CV Tailor Bot
+repoName: cv-tailor-bot
 stack: [Node.js, Express, React, Ollama, Puppeteer, node:test]
 private: true
 diagram: cv-tailor-bot
@@ -30,14 +33,18 @@ es:
   highlights:
     - value: "56 s"
       label: "del PDF original al CV adaptado, todo en local"
-    - value: "28"
-      label: "tests automáticos, con el modelo simulado y PDF reales generados con Chrome"
-  tagline: App web local que adapta un CV en PDF a una oferta concreta con un LLM que corre en tu equipo (Ollama) y genera un PDF legible por los ATS, en 8 idiomas.
+      ref: 1
+    - value: "0 €"
+      label: "en APIs: el LLM corre en local con Ollama"
+      ref: 3
+  tagline: App web local que adapta un CV en PDF a una oferta concreta con un LLM que corre en tu equipo (Ollama) y genera un PDF legible por los ATS.
   achievements:
     - text: Prueba completa, del PDF de entrada al PDF adaptado, en 56 s con qwen3:8b en una RTX 4060 Ti de 8 GB.
       source: medido
     - text: 28 tests (node:test y supertest), con el LLM simulado y PDF reales generados con Chrome.
       source: medido
+    - text: "Sin APIs de pago: el único modelo es el de Ollama, en el propio equipo. El backend no usa SDK ni claves de servicios externos."
+      source: comprobado en el código y las dependencias
   decision:
     title: Un LLM local en lugar de una API
     body:
@@ -52,14 +59,18 @@ en:
   highlights:
     - value: "56 s"
       label: "from the original PDF to the tailored CV, all local"
-    - value: "28"
-      label: "automated tests, with a mocked model and real PDFs generated with Chrome"
-  tagline: Local web app that tailors a PDF CV to a specific job offer with an LLM running on your machine (Ollama) and produces an ATS-friendly PDF, in 8 languages.
+      ref: 1
+    - value: "0 €"
+      label: "on APIs: the LLM runs locally with Ollama"
+      ref: 3
+  tagline: Local web app that tailors a PDF CV to a specific job offer with an LLM running on your machine (Ollama) and produces an ATS-friendly PDF.
   achievements:
     - text: Full run, from input PDF to tailored PDF, in 56 s with qwen3:8b on an 8 GB RTX 4060 Ti.
       source: measured
     - text: 28 tests (node:test and supertest), with the LLM mocked and real PDFs rendered by Chrome.
       source: measured
+    - text: "No paid APIs: the only model is Ollama's, on the machine itself. The backend uses no SDK or keys for external services."
+      source: checked in the code and dependencies
   decision:
     title: A local LLM instead of an API
     body:

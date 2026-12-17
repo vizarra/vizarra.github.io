@@ -1,0 +1,21 @@
+---
+// GitHub Pages sirve este fichero para cualquier dirección que no exista.
+// Bilingüe porque no se sabe desde qué idioma llega el visitante.
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { ui } from '../i18n';
+const es = ui.es;
+const en = ui.en;
+---
+<Base lang="es" title={es.notFoundTitle} altPath="/en/" noindex>
+  <section class="not-found">
+    <p class="nf-code mono" aria-hidden="true">404</p>
+    <h1>{es.notFoundTitle}</h1>
+    <p class="pitch">{es.notFoundText}</p>
+    <p class="pitch" lang="en">{en.notFoundTitle}. {en.notFoundText}</p>
+    <ul class="actions">
+      <li><a class="btn btn-primary" href="/">{es.notFoundHome} <Arrow /></a></li>
+      <li><a class="btn" href="/en/" lang="en">{en.notFoundHome}</a></li>
+    </ul>
+  </section>
+</Base>

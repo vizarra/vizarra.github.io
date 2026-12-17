@@ -1,8 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import Frame from './Frame.astro';
+import Plate from './Plate.astro';
+import Arrow from './Arrow.astro';
 import CvTailorDiagram from './CvTailorDiagram.astro';
+import HorappRls from './HorappRls.astro';
 import { ui, homePath, projectPath, type Lang } from '../i18n';
 
 interface Props {
@@ -13,23 +15,29 @@ const { project, lang } = Astro.props;
 const d = project.data;
 const c = d[lang];
 const t = ui[lang];
+const title = d.title[lang];
 const other: Lang = lang === 'es' ? 'en' : 'es';
 const cover = lang === 'en' && d.coverEn ? d.coverEn : d.cover;
 const sola = d.gallery.length === 1; // una sola captura ocupa todo el ancho
+// Cifras destacadas que cita cada logro, para que «Cómo se ha medido» diga de qué cifra habla
+const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => h.value);
 ---
-<Base lang={lang} title={d.title} description={c.tagline} altPath={projectPath(other, project.id)}>
+<Base lang={lang} title={title} description={c.tagline} altPath={projectPath(other, project.id)}>
   <article class="project">
-    <p class="back"><a href={`${homePath(lang)}#proyectos`}>{t.back}</a></p>
+    <p class="back"><a href={`${homePath(lang)}#proyectos`}><Arrow dir="left" /> {t.back}</a></p>
     <header class="project-head">
-      <div class="row-head">
-        <h1>{d.title}</h1>
-        {d.private && <span class="badge">{t.privateCode}</span>}
+      <div class="title-block">
+        <div class="row-head">
+          <h1>{title}</h1>
+          {d.private && <span class="badge">{t.privateCode}</span>}
+        </div>
+        <p class="repo-name mono"><span class="visually-hidden">{t.repoOf}: </span>{d.repoName}</p>
       </div>
       <p class="pitch">{c.tagline}</p>
       <ul class="tags" aria-label={t.stack}>{d.stack.map((s) => <li>{s}</li>)}</ul>
       {(d.repo || d.release || d.demo) && (
         <ul class="actions">
-          {d.repo && <li><a class="btn btn-primary" href={d.repo}>{t.repoLong}</a></li>}
+          {d.repo && <li><a class="btn btn-primary" href={d.repo}>{t.repo}</a></li>}
           {d.release && <li><a class="btn" href={d.release.url}>Release {d.release.label}</a></li>}
           {d.demo && <li><a class="btn" href={d.demo}>Demo</a></li>}
         </ul>
@@ -40,20 +48,26 @@ const sola = d.gallery.length === 1; // una sola captura ocupa todo el ancho
       {c.highlights.map((h) => (
         <div class="figure">
           <dt>{h.label}</dt>
-          <dd class="mono">{h.value}</dd>
+          <dd>
+            <span class="mono">{h.value}</span><a class="cite mono" href={`#medida-${h.ref}`} aria-label={`${t.source}: ${h.value}`}>[{h.ref}]</a>
+          </dd>
         </div>
       ))}
     </dl>
 
     <div class="project-cover">
-      <Frame src={cover} alt={d.coverAlt[lang]} widths={[800, 1280, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" eager />
+      {d.figure === 'horapp-rls' ? (
+        <HorappRls lang={lang} />
+      ) : (
+        cover && <Plate src={cover} alt={d.coverAlt?.[lang] ?? ''} widths={[800, 1280, 1600]} sizes="(min-width: 72rem) 68rem, 100vw" eager />
+      )}
     </div>
 
     <div class="prose">
       <h2>{t.achievements}</h2>
       <ol class="results">
         {c.achievements.map((a, i) => (
-          <li>{a.text} <a class="ref mono" href={`#medida-${i + 1}`} aria-label={`${t.howMeasured} (${i + 1})`}>[{i + 1}]</a></li>
+          <li id={`resultado-${i + 1}`}>{a.text} <a class="cite mono" href={`#medida-${i + 1}`} aria-label={`${t.howMeasured} (${i + 1})`}>[{i + 1}]</a></li>
         ))}
       </ol>
 
@@ -87,7 +101,7 @@ const sola = d.gallery.length === 1; // una sola captura ocupa todo el ancho
             const src = lang === 'en' && g.srcEn ? g.srcEn : g.src;
             return (
               <figure>
-                <Frame
+                <Plate
                   src={src}
                   alt={g.alt[lang]}
                   widths={sola ? [800, 1280, 1600] : [640, 960, 1280]}
@@ -105,7 +119,15 @@ const sola = d.gallery.length === 1; // una sola captura ocupa todo el ancho
     <section class="measured" aria-labelledby="h-medida">
       <h2 id="h-medida">{t.howMeasured}</h2>
       <ol>
-        {c.achievements.map((a, i) => <li id={`medida-${i + 1}`}>{a.source}</li>)}
+        {c.achievements.map((a, i) => {
+          const v = citas(i + 1);
+          return (
+            <li id={`medida-${i + 1}`}>
+              <span class="measured-what">{v.length ? v.join(' · ') : `${t.result} ${i + 1}`}</span>: {a.source}.{' '}
+              <a href={`#resultado-${i + 1}`} aria-label={`${t.backToResult} ${i + 1}`}><Arrow dir="up" /></a>
+            </li>
+          );
+        })}
       </ol>
     </section>
   </article>

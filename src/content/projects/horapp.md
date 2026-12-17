@@ -1,12 +1,12 @@
 ---
 order: 4
-title: horApp API
+title:
+  es: horApp API
+  en: horApp API
+repoName: horapp-api
 stack: [NestJS, PostgreSQL, Prisma, Docker, TypeScript, Fastify, Jest]
 repo: https://github.com/vizarra/horapp-api
-cover: ../../assets/horapp/escaparate.png
-coverAlt:
-  es: Respuesta del reparto de carga, con la ronda, el profesor y el motivo de cada asignación (datos ficticios)
-  en: Load-allocation response, with the round, the teacher and the reason for each assignment (fictitious data)
+figure: horapp-rls
 gallery:
   - src: ../../assets/horapp/reparto.png
     alt:
@@ -25,8 +25,10 @@ es:
   highlights:
     - value: "50"
       label: "tests de integración del aislamiento entre centros con RLS"
+      ref: 1
     - value: "1"
       label: "comando para levantarlo todo: Postgres 17, migraciones y datos de demostración"
+      ref: 2
   tagline: API multi-tenant para preparar el reparto docente y el horario de un instituto. Cada centro solo ve sus datos, y eso lo garantiza PostgreSQL con Row-Level Security, no solo el código.
   achievements:
     - text: "50 tests de integración demuestran el aislamiento entre centros con RLS en 7 tablas: con el rol de la API, el centro A no lee, modifica, borra ni crea datos del centro B, y sin contexto de centro la consulta falla."
@@ -50,8 +52,10 @@ en:
   highlights:
     - value: "50"
       label: "integration tests of the isolation between schools with RLS"
+      ref: 1
     - value: "1"
       label: "command to bring everything up: Postgres 17, migrations and demo data"
+      ref: 2
   tagline: Multi-tenant API for preparing a secondary school's teaching-load allocation and timetable. Each school only sees its own data, and PostgreSQL Row-Level Security enforces that, not just the code.
   achievements:
     - text: "50 integration tests prove the isolation between schools with RLS on 7 tables: with the API's role, school A cannot read, update, delete or create school B's data, and without a school context the query fails."

@@ -1,0 +1,9 @@
+---
+// Flecha en SVG (trazo de 1,75 px, hereda el color del texto); decorativa.
+interface Props { dir?: 'right' | 'left' | 'down' | 'up' }
+const { dir = 'right' } = Astro.props;
+const giro = { right: 0, down: 90, left: 180, up: 270 }[dir];
+---
+<svg class="arrow" viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false" style={`transform: rotate(${giro}deg)`}>
+  <path d="M2.5 8h10M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

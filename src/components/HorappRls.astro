@@ -1,0 +1,67 @@
+---
+// Esquema del aislamiento entre centros en horApp. Cada dato sale del código
+// del repo (diciembre de 2026):
+// - el JWT lleva centroId (src/auth/jwt-auth.guard.ts) y se guarda en AsyncLocalStorage (src/tenant/tenant-context.ts);
+// - cada acceso abre una transacción con set_config('app.current_centro_id', …, true) (src/prisma/prisma.service.ts);
+// - la API se conecta con un rol NOSUPERUSER NOBYPASSRLS (scripts/db-roles.mjs, test/rls.e2e-spec.ts);
+// - 18 tablas con FORCE ROW LEVEL SECURITY: 18 en 0000_init, menos usuario (0002), más importacion_lote (0004).
+import type { Lang } from '../i18n';
+import Arrow from './Arrow.astro';
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const es = lang === 'es';
+const pasos = [
+  {
+    k: es ? 'Petición' : 'Request',
+    code: 'Authorization: Bearer <JWT>',
+    corto: 'JWT',
+    txtCorto: es ? 'con el centro del usuario' : "with the user's school",
+    txt: es ? 'El token lleva el centro del usuario.' : "The token carries the user's school.",
+  },
+  {
+    k: 'API · NestJS',
+    code: "set_config('app.current_centro_id', centro, true)",
+    corto: 'set_config',
+    kCorto: 'NestJS',
+    txtCorto: es ? 'fija el centro en cada transacción' : 'sets the school in each transaction',
+    txt: es
+      ? 'Fija el centro dentro de cada transacción; no se queda pegado a la conexión del pool.'
+      : 'Sets the school inside each transaction; it does not stick to the pooled connection.',
+  },
+  {
+    k: 'PostgreSQL',
+    code: "centro_id = current_setting('app.current_centro_id')",
+    corto: '',
+    txtCorto: '',
+    txt: es ? 'Política de cada tabla con RLS.' : 'Policy on every RLS table.',
+  },
+];
+---
+<figure class:list={['rls', { 'rls--compact': compact }]}>
+  <ol class="rls-steps">
+    {pasos.map((p, i) => (
+      <li class:list={['rls-step', { 'rls-db': i === 2 }]}>
+        <span class="rls-k">{compact && p.kCorto ? p.kCorto : p.k}</span>
+        {i === 2 ? (
+          <>
+            <span class="rls-big"><span class="mono">18</span> {es ? 'tablas con RLS forzado' : 'tables with forced RLS'}</span>
+            <span class="rls-role mono">NOSUPERUSER<wbr /> · NOBYPASSRLS</span>
+            {!compact && <code>{p.code}</code>}
+            {!compact && <span class="rls-txt">{es ? 'La API entra con un rol que no se salta RLS.' : 'The API connects with a role that cannot bypass RLS.'}</span>}
+          </>
+        ) : (
+          <>
+            <code>{compact ? p.corto : p.code}</code>
+            <span class="rls-txt">{compact ? p.txtCorto : p.txt}</span>
+          </>
+        )}
+        {i < 2 && <span class="rls-arrow"><Arrow /></span>}
+      </li>
+    ))}
+  </ol>
+  <figcaption>
+    {es
+      ? 'Si una consulta olvida filtrar por centro, PostgreSQL filtra igual.'
+      : 'If a query forgets to filter by school, PostgreSQL still filters.'}
+  </figcaption>
+</figure>

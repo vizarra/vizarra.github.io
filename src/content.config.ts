@@ -11,7 +11,8 @@ const idioma = z.object({
   summary: z.string(),
   // 1 o 2 cifras destacadas en la portada (la fuente de cada una está en achievements)
   highlights: z
-    .array(z.object({ value: z.string(), label: z.string() }))
+    // ref: número (desde 1) del logro de achievements que respalda la cifra
+    .array(z.object({ value: z.string(), label: z.string(), ref: z.number().int().min(1) }))
     .min(1)
     .max(2),
   tagline: z.string(),
@@ -29,22 +30,30 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       order: z.number(),
-      title: z.string(),
+      title: texto,
+      // Nombre del repositorio, que se muestra bajo el título
+      repoName: z.string(),
       stack: z.array(z.string()),
       repo: z.url().optional(),
       private: z.boolean().default(false),
       demo: z.url().optional(),
       release: z.object({ label: z.string(), url: z.url() }).optional(),
-      cover: image(),
+      // Portada: una imagen 16:10 o, en su lugar, un esquema hecho en HTML
+      cover: image().optional(),
+      figure: z.enum(['horapp-rls']).optional(),
       // Portada 16:10 compuesta sin recortes; versión inglesa si la hay (gráficos con texto)
       coverEn: image().optional(),
-      coverAlt: texto,
+      coverAlt: texto.optional(),
       gallery: z
         .array(z.object({ src: image(), srcEn: image().optional(), alt: texto, caption: texto.optional() }))
         .default([]),
       diagram: z.enum(['cv-tailor-bot']).optional(),
       es: idioma,
       en: idioma,
+    })
+    .refine((d) => d.figure || (d.cover && d.coverAlt), { message: 'Cada proyecto necesita figure, o cover con coverAlt' })
+    .refine((d) => ['es', 'en'].every((l) => d[l as 'es'].highlights.every((h) => h.ref <= d[l as 'es'].achievements.length)), {
+      message: 'Cada cifra destacada debe apuntar a un logro existente',
     }),
 });
 

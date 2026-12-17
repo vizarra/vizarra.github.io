@@ -1,13 +1,16 @@
 ---
 order: 1
-title: monitor-uso-claude
+title:
+  es: Monitor de uso de Claude Code
+  en: Claude Code usage monitor
+repoName: monitor-uso-claude
 stack: [Rust, Tauri 2, TypeScript, Vite, GitHub Actions]
 repo: https://github.com/vizarra/monitor-uso-claude
 release: { label: v0.2.0, url: https://github.com/vizarra/monitor-uso-claude/releases/tag/v0.2.0 }
 cover: ../../assets/monitor-uso-claude/escaparate.png
 coverAlt:
-  es: Ventana de detalle, ajustes y mini-widget de la app (datos ficticios)
-  en: Detail window, settings and mini widget of the app (fictitious data)
+  es: Estimación de la ventana de la app, con el 64 % del presupuesto en 5 horas, y el mini-widget con el mismo porcentaje (datos ficticios)
+  en: The app window's estimate, at 64 % of the budget over 5 hours, and the mini widget with the same percentage (fictitious data)
 gallery:
   - src: ../../assets/monitor-uso-claude/ventana.png
     alt:
@@ -26,8 +29,10 @@ es:
   highlights:
     - value: "3"
       label: "sistemas con instalador generado en CI: Windows, macOS y Linux"
+      ref: 3
     - value: "0"
       label: "conexiones de red sin Admin key: la estimación sale solo de los registros del propio equipo"
+      ref: 2
   tagline: App de bandeja para Windows, macOS y Linux que estima cuánto llevas usado de Claude Code a partir de sus registros locales, como porcentaje de un presupuesto que fijas tú.
   achievements:
     - text: 82 tests en verde, con clippy, rustfmt, tsc y el build limpios.
@@ -50,8 +55,10 @@ en:
   highlights:
     - value: "3"
       label: "operating systems with CI-built installers: Windows, macOS and Linux"
+      ref: 3
     - value: "0"
       label: "network connections without an Admin key: the estimate comes only from the local logs"
+      ref: 2
   tagline: Tray app for Windows, macOS and Linux that estimates your Claude Code usage from its local logs, as a percentage of a budget you set.
   achievements:
     - text: 82 tests passing, with clean clippy, rustfmt, tsc and build.
