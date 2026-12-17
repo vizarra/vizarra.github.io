@@ -47,7 +47,7 @@ const cover = lang === 'en' && d.coverEn ? d.coverEn : d.cover;
         <div class="figure">
           <dt>{h.label}</dt>
           <dd>
-            <span class="mono">{h.value}</span><a class="cite mono" href={`${href}#medida-${h.ref}`} aria-label={`${t.source}: ${h.value}`}>[{h.ref}]</a>
+            <span class="mono">{h.value}</span><a class="cite mono" href={`${href}#medida-${h.ref}`}><span class="visually-hidden">{t.note} </span>[{h.ref}]<span class="visually-hidden">: {t.howMeasured}</span></a>
           </dd>
         </div>
       ))}

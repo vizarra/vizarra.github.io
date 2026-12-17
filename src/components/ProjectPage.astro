@@ -49,7 +49,7 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
         <div class="figure">
           <dt>{h.label}</dt>
           <dd>
-            <span class="mono">{h.value}</span><a class="cite mono" href={`#medida-${h.ref}`} aria-label={`${t.source}: ${h.value}`}>[{h.ref}]</a>
+            <span class="mono">{h.value}</span><a class="cite mono" href={`#medida-${h.ref}`}><span class="visually-hidden">{t.note} </span>[{h.ref}]<span class="visually-hidden">: {t.howMeasured}</span></a>
           </dd>
         </div>
       ))}
@@ -67,7 +67,7 @@ const citas = (n: number) => c.highlights.filter((h) => h.ref === n).map((h) => 
       <h2>{t.achievements}</h2>
       <ol class="results">
         {c.achievements.map((a, i) => (
-          <li id={`resultado-${i + 1}`}>{a.text} <a class="cite mono" href={`#medida-${i + 1}`} aria-label={`${t.howMeasured} (${i + 1})`}>[{i + 1}]</a></li>
+          <li id={`resultado-${i + 1}`}>{a.text} <a class="cite mono" href={`#medida-${i + 1}`}><span class="visually-hidden">{t.note} </span>[{i + 1}]<span class="visually-hidden">: {t.howMeasured}</span></a></li>
         ))}
       </ol>
 
