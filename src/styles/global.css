@@ -120,6 +120,8 @@ main { overflow-x: clip; }
   .wrap { padding-inline: var(--sp-4); }
   .header-row { gap: var(--sp-2); }
   .brand { font-size: var(--fs-s); gap: var(--sp-2); }
+  /* el nombre cabe en una línea a 375 px: el menú pierde algo de relleno lateral */
+  .menu summary { padding-inline: var(--sp-2); }
 }
 
 .site-footer { border-top: 1px solid var(--card-border); margin-top: var(--sp-9); background: var(--card); color: var(--muted); font-size: var(--fs-s); }
