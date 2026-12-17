@@ -1,8 +1,8 @@
 ---
 // Sello de la cabecera: una curva de Lissajous, x = sin(a·t + δ), y = sin(b·t).
-// El script (lissajous.ts) la redibuja despacio: δ avanza sin parar y la relación a:b pasa
-// suavemente de 3:2 a 5:4 y vuelve (mezcla punto a punto de las dos curvas). Sin script, o con
-// movimiento reducido, queda esta forma fija, calculada al compilar.
+// El script (lissajous.ts) la redibuja despacio: la relación 3:2 es fija y solo avanza δ.
+// Sin script, o con movimiento reducido, queda esta forma fija, calculada al compilar.
+// Detrás lleva un claro (::before en global.css) para que la red no se cruce con ella.
 const N = 240;
 let d = '';
 for (let i = 0; i <= N; i++) {

@@ -3,6 +3,7 @@
 // Coordenadas en un viewBox de 1000 × 1000 estirado a la ventana (preserveAspectRatio="none");
 // líneas y nodos con vector-effect="non-scaling-stroke", así que no se deforman.
 // - Las conexiones y los nodos son dos <path>: un solo pintado, sin animación (estáticos).
+// - Es textura, no dibujo: muy tenue y más aún en la columna central (máscara en global.css).
 // - Las señales son <span> de HTML que recorren una ruta de la red con transform (en vw/vh),
 //   que el navegador anima en el compositor sin repintar la red.
 // - El script (network.ts) ilumina lo cercano al puntero; lee los nodos de data-n y data-e.
@@ -47,10 +48,7 @@ for (let c = 0; c < CAPAS - 1; c++) {
     aristas.push([a, b]);
   }
 }
-// Conexiones agrupadas por hueco entre capas: cada grupo es una capa propia, para que el
-// dibujado con el scroll sea un cambio de opacidad (compositor) y no un repintado de la red
-const dAristas = Array.from({ length: CAPAS - 1 }, (_, c) =>
-  aristas.filter(([a]) => nodos[a].c === c).map(([a, b]) => `M${nodos[a].x} ${nodos[a].y}L${nodos[b].x} ${nodos[b].y}`).join(''));
+const dAristas = aristas.map(([a, b]) => `M${nodos[a].x} ${nodos[a].y}L${nodos[b].x} ${nodos[b].y}`).join('');
 // Un nodo es un trazo de longitud cero con extremo redondo: un círculo que no se deforma
 const dNodos = nodos.map((n) => `M${n.x} ${n.y}h0`).join('');
 
@@ -80,11 +78,9 @@ const datosAristas = aristas.map(([a, b]) => `${a},${b}`).join(';');
 ---
 <style is:inline set:html={senales.map((s) => s.kf).join('')}></style>
 <div class="net" aria-hidden="true" data-n={datosNodos} data-e={datosAristas}>
-  {dAristas.map((d, c) => (
-    <div class="net-layer net-gap" style={`--g:${c}`}>
-      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path class="net-edges" d={d} vector-effect="non-scaling-stroke" /></svg>
-    </div>
-  ))}
+  <div class="net-layer">
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path class="net-edges" d={dAristas} vector-effect="non-scaling-stroke" /></svg>
+  </div>
   <div class="net-layer">
     <svg viewBox="0 0 1000 1000" preserveAspectRatio="none"><path class="net-nodes" d={dNodos} vector-effect="non-scaling-stroke" /></svg>
   </div>

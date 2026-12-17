@@ -20,7 +20,7 @@ const title = d.title[lang];
 const href = projectPath(lang, project.id);
 const cover = lang === 'en' && d.coverEn ? d.coverEn : d.cover;
 ---
-<article class:list={['row', 'glass', { 'row--flip': index % 2 === 1 }]} aria-labelledby={`t-${project.id}`}>
+<article class:list={['row', 'card', { 'row--flip': index % 2 === 1 }]} aria-labelledby={`t-${project.id}`}>
   {d.figure === 'horapp-rls' ? (
     <div class="row-media row-media--figure"><HorappRls lang={lang} compact /></div>
   ) : (

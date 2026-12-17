@@ -9,7 +9,8 @@ if (svg && matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-mot
   for (const t of svg.dataset.e!.split(';')) { const [a, b] = t.split(',').map(Number); sale[a].push(b); }
   const capas = svg.querySelectorAll<HTMLElement>('.net-glow');
   // el radio se lee una vez (leer estilos en cada movimiento obligaría a recalcularlos)
-  const R = parseFloat(getComputedStyle(svg).getPropertyValue('--net-hover-radius')) || 160;
+  const R = parseFloat(getComputedStyle(svg).getPropertyValue('--net-hover-radius')) || 110;
+  const NIVEL = [1, 0.55, 0.25]; // cada nivel de la cascada, más débil que el anterior
   let x = 0, y = 0, pendiente = 0, ultimo = '';
   const pinta = () => {
     pendiente = 0;
@@ -25,7 +26,7 @@ if (svg && matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-mot
       const [e, n] = capas[i].querySelectorAll('path');
       e.setAttribute('d', nivel.flatMap((a) => sale[a].map((b) => `M${nodos[a][0]} ${nodos[a][1]}L${nodos[b][0]} ${nodos[b][1]}`)).join(''));
       n.setAttribute('d', nivel.map((a) => `M${nodos[a][0]} ${nodos[a][1]}h0`).join(''));
-      capas[i].animate(cerca.length ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0 }], { duration: 450, delay: cerca.length ? i * 200 : 0, fill: 'both', easing: 'ease-out' });
+      capas[i].animate(cerca.length ? [{ opacity: 0 }, { opacity: NIVEL[i] }] : [{ opacity: 0 }], { duration: 600, delay: cerca.length ? i * 200 : 0, fill: 'both', easing: 'ease-out' });
       nivel = siguiente;
     }
   };

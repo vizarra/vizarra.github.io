@@ -1,13 +1,12 @@
-// Redibuja la curva de Lissajous de la cabecera unas 30 veces por segundo. requestAnimationFrame
-// no se ejecuta con la pestaña oculta; además se para si la curva sale de la pantalla.
+// Redibuja la curva de Lissajous de la cabecera unas 30 veces por segundo: x = sin(3t + δ),
+// y = sin(2t), con la relación 3:2 fija y solo el desfase δ avanzando (cada fotograma es una
+// curva de Lissajous real). requestAnimationFrame no se ejecuta con la pestaña oculta; además
+// se para si la curva sale de la pantalla o está oculta (en móvil no se muestra).
 const path = document.querySelector<SVGPathElement>('.lissajous path');
 if (path && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const N = 240, s = 0.92;
   // --curve-speed: radianes de δ por segundo (CSS, para ajustarlo sin tocar el script)
-  // --curve-morph: 1 cambia también la relación a:b; 0, solo δ
-  const cs = getComputedStyle(path);
-  const v = parseFloat(cs.getPropertyValue('--curve-speed')) || 0.12;
-  const morph = parseFloat(cs.getPropertyValue('--curve-morph')) || 0;
+  const v = parseFloat(getComputedStyle(path).getPropertyValue('--curve-speed')) || 0.12;
   let visible = false, corriendo = false, anterior = 0;
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
@@ -17,16 +16,11 @@ if (path && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     if (!visible) { corriendo = false; return; }
     if (ms - anterior > 33) {
       anterior = ms;
-      const seg = ms / 1000, delta = Math.PI / 4 + seg * v;
-      // 0 → 3:2, 1 → 5:4; la mayor parte del tiempo en una forma pura y el paso, suave
-      let m = Math.min(1, Math.max(0, ((1 - Math.cos(seg * v * 0.3)) / 2 - 0.3) / 0.4));
-      m = morph * m * m * (3 - 2 * m);
+      const delta = Math.PI / 4 + (ms / 1000) * v;
       let d = '';
       for (let i = 0; i <= N; i++) {
         const t = (i / N) * 2 * Math.PI;
-        const x = (1 - m) * Math.sin(3 * t + delta) + m * Math.sin(5 * t + delta);
-        const y = (1 - m) * Math.sin(2 * t) + m * Math.sin(4 * t);
-        d += (i ? 'L' : 'M') + (x * s).toFixed(3) + ' ' + (y * s).toFixed(3);
+        d += (i ? 'L' : 'M') + (Math.sin(3 * t + delta) * s).toFixed(3) + ' ' + (Math.sin(2 * t) * s).toFixed(3);
       }
       path.setAttribute('d', d);
     }
