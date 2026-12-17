@@ -1,6 +1,6 @@
 ---
 // Una fila de la portada: imagen (o esquema) a un lado y texto al otro, alternando.
-// Cada cifra destacada enlaza a su fuente en «Cómo se ha medido».
+// Las cifras no llevan nota: cómo se midió cada una se cuenta en la página del caso.
 import type { CollectionEntry } from 'astro:content';
 import Plate from './Plate.astro';
 import HorappRls from './HorappRls.astro';
@@ -47,7 +47,7 @@ const cover = lang === 'en' && d.coverEn ? d.coverEn : d.cover;
         <div class="figure">
           <dt>{h.label}</dt>
           <dd>
-            <span class="mono">{h.value}</span><a class="cite mono" href={`${href}#medida-${h.ref}`}><span class="visually-hidden">{t.note} </span>[{h.ref}]<span class="visually-hidden">: {t.howMeasured}</span></a>
+            {h.value}
           </dd>
         </div>
       ))}
