@@ -90,6 +90,8 @@ main { overflow-x: clip; }
 .nav a, .menu-list a { color: var(--muted); text-decoration: none; }
 .nav a { display: inline-block; padding-block: var(--sp-2); }
 .nav a:hover, .menu-list a:hover { color: var(--text); }
+/* Sección en la que está la página (en los casos, «Proyectos») */
+.nav a[aria-current], .menu-list a[aria-current] { color: var(--text); text-decoration: underline 2px var(--accent); text-underline-offset: 0.35em; }
 .header-end { display: flex; align-items: center; gap: var(--sp-2); }
 .lang { display: inline-grid; place-items: center; min-width: 2.25rem; min-height: 2.25rem; font-size: var(--fs-xs); color: var(--muted); text-decoration: none; border: 1px solid var(--border); border-radius: 8px; }
 .lang:hover { color: var(--text); border-color: var(--accent); }
