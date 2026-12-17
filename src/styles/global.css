@@ -55,6 +55,9 @@ h1, h2, h3, .brand { overflow-wrap: break-word; hyphens: auto; min-width: 0; }
 .arrow { display: inline-block; vertical-align: -0.14em; flex-shrink: 0; }
 
 .wrap { max-width: 74rem; margin: 0 auto; padding: 0 1.5rem; }
+/* La curva de Lissajous y su claro sobresalen por la derecha del hero: se recortan en el borde
+   de main (todo el ancho) para que no aparezca scroll horizontal (a 1024 px eran 39 px) */
+main { overflow-x: clip; }
 .skip { position: absolute; left: -999px; top: 0.5rem; background: var(--surface); padding: 0.5rem 1rem; z-index: 10; }
 .skip:focus { left: 0.5rem; }
 
