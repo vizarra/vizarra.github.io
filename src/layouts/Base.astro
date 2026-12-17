@@ -1,11 +1,11 @@
 ---
 // Fuentes alojadas en el propio sitio (Fontsource): IBM Plex Sans para el texto
 // y JetBrains Mono para cifras y etiquetas. Solo se descargan los subconjuntos usados.
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
-import '@fontsource/ibm-plex-sans/700.css';
+// Las dos son variables: un archivo por familia cubre todos los pesos (antes, 4 de Plex).
+import '@fontsource-variable/ibm-plex-sans';
 import '@fontsource-variable/jetbrains-mono';
+// El subconjunto latino de Plex se precarga: lo usan el nombre (LCP) y todo el texto
+import plexLatin from '@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import Network from '../components/Network.astro';
 import Arrow from '../components/Arrow.astro';
@@ -50,6 +50,7 @@ const ogImage = new URL(`/og/${caso ?? 'home'}-${lang}.png`, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={alternate} />
+    <link rel="preload" href={plexLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="color-scheme" content="light dark" />
     {noindex && <meta name="robots" content="noindex" />}
