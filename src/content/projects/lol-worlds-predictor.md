@@ -10,7 +10,7 @@ cover: ../../assets/lol-worlds-predictor/escaparate.png
 coverEn: ../../assets/lol-worlds-predictor/escaparate.en.png
 coverAlt:
   es: "Comparación de modelos en torneos internacionales 2023–2025. Log loss: Bradley–Terry 0,625, región más fuerte 0,661, Elo 0,702, moneda 0,693. Acierto por partida y por serie: Bradley–Terry 65,4 % y 72,1 %, región más fuerte 63,9 % y 69,9 %, Elo 55,6 % y 58,9 %."
-  en: "Model comparison on 2023–2025 international events. Log loss: Bradley–Terry 0.625, strongest region 0.661, Elo 0.702, coin flip 0.693. Accuracy per game and per series: Bradley–Terry 65.4 % and 72.1 %, strongest region 63.9 % and 69.9 %, Elo 55.6 % and 58.9 %."
+  en: "Model comparison on 2023–2025 international events. Log loss: Bradley–Terry 0.625, strongest region 0.661, Elo 0.702, coin flip 0.693. Accuracy per game and per series: Bradley–Terry 65.4% and 72.1%, strongest region 63.9% and 69.9%, Elo 55.6% and 58.9%."
 gallery:
   - src: ../../assets/lol-worlds-predictor/comparacion.png
     srcEn: ../../assets/lol-worlds-predictor/comparacion.en.png
@@ -47,16 +47,16 @@ en:
   summary: "Predicts international League of Legends series with a Bradley–Terry model that estimates the strength of each league."
   highlights:
     - value: "72.1 %"
-      label: "series accuracy, against 69.9 % for “the strongest region wins” (219 series)"
+      label: "series accuracy, against 69.9% for “the strongest region wins” (219 series)"
       ref: 2
     - value: "65.4 %"
       label: "game accuracy on 2023–2025 international events (532 games)"
       ref: 1
   tagline: Predicts international League of Legends games and series and picks the Worlds Pick'Em, with a Bradley–Terry model that estimates each league's strength.
   achievements:
-    - text: "Gets 65.4 % of 2023–2025 international games right, against 63.9 % for the “strongest region wins” rule and 55.6 % for Elo (532 games)."
+    - text: "Gets 65.4% of 2023–2025 international games right, against 63.9% for the “strongest region wins” rule and 55.6% for Elo (532 games)."
       source: measured, walk-forward backtest without leakage
-    - text: "Per series: 72.1 % against 69.9 % (strongest region) and 58.9 % (Elo), over 219 series. Log loss 0.625, against 0.661, 0.702 and 0.693 for a coin flip."
+    - text: "Per series: 72.1% against 69.9% (strongest region) and 58.9% (Elo), over 219 series. Log loss 0.625, against 0.661, 0.702 and 0.693 for a coin flip."
       source: measured, same backtest
     - text: 297 tests in CI without data (311 with local data) and clean ruff.
       source: measured
@@ -66,7 +66,7 @@ en:
       - "Beating Elo is not enough: almost anyone does well by saying the team from the strongest region wins. So the main baseline is that rule, computed without looking ahead (each league's win rate over the previous three years)."
       - The model beats it, but only narrowly on accuracy (1.5 points per game). The difference shows most in the quality of the probabilities (log loss 0.625 against 0.661), which is what matters for simulating the tournament and choosing picks.
   limits:
-    - "Overconfident above 80 %: when it predicts 92 %, it is right 83 % of the time (18 games)."
+    - "Overconfident above 80%: when it predicts 92%, it is right 83% of the time (18 games)."
     - The Worlds 2026 review (predictions against results) is waiting for the data.
     - Data from Oracle's Elixir, which is not redistributed.
 ---
