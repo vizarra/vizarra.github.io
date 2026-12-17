@@ -10,7 +10,7 @@ release: { label: v0.2.0, url: https://github.com/vizarra/monitor-uso-claude/rel
 cover: ../../assets/monitor-uso-claude/escaparate.png
 coverAlt:
   es: Estimación de la ventana de la app, con el 64 % del presupuesto en 5 horas, y el mini-widget con el mismo porcentaje (datos ficticios)
-  en: The app window's estimate, at 64 % of the budget over 5 hours, and the mini widget with the same percentage (fictitious data)
+  en: The app window's estimate, at 64% of the budget over 5 hours, and the mini widget with the same percentage (fictitious data)
 gallery:
   - src: ../../assets/monitor-uso-claude/ventana.png
     alt:
@@ -23,7 +23,7 @@ gallery:
   - src: ../../assets/monitor-uso-claude/widget.png
     alt:
       es: Mini-widget con el anillo al 64 % del presupuesto (datos ficticios)
-      en: Mini widget with the ring at 64 % of the budget (fictitious data)
+      en: Mini widget with the ring at 64% of the budget (fictitious data)
 es:
   summary: "App de escritorio que estima tu uso de Claude Code a partir de sus registros locales, como porcentaje de un presupuesto que fijas tú."
   highlights:

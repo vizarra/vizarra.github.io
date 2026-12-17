@@ -101,7 +101,7 @@ export const cvPlace: T = { es: 'Málaga', en: 'Málaga, Spain' };
 
 export const cvProfile: T = {
   es: 'Técnico de I+D en inteligencia artificial en la Universidad de Málaga: diseño de asistentes de IA generativa basados en LLM, preparación de corpus para RAG y clasificación automática de documentos con modelos de lenguaje. En proyectos propios, desarrollo en Python, machine learning con scikit-learn y modelos open source ejecutados en local (Qwen, Whisper, XTTS-v2), midiendo coste, rendimiento y calidad. Estudiante del Grado en Ingeniería Informática.',
-  en: 'AI R&D technician at the University of Málaga: I design generative AI assistants based on LLMs, prepare corpora for RAG and classify documents automatically with language models. In my own projects I work with Python, machine learning with scikit-learn and open-source models running locally (Qwen, Whisper, XTTS-v2), measuring cost, performance and quality. Studying for a Bachelor’s degree in Computer Engineering.',
+  en: 'AI R&D technician at the University of Málaga: I design generative AI assistants based on LLMs, prepare corpora for RAG and classify documents automatically with language models. In my own projects I work with Python, machine learning with scikit-learn and open-source models running locally (Qwen, Whisper, XTTS-v2), measuring cost, performance and quality. Currently studying for a Bachelor’s degree in Computer Engineering.',
 };
 
 export const cvExperience: CvEntry[] = [
@@ -165,7 +165,7 @@ export const cvProjects: CvEntry[] = [
     org: { es: 'Python, scikit-learn, DuckDB', en: 'Python, scikit-learn, DuckDB' },
     bullets: {
       es: ['Modelo de predicción de resultados de torneos con Elo, Bradley–Terry y simulación Monte Carlo.', 'Backtest 2023–2025 con un 65,4 % de acierto; 152 tests.'],
-      en: ['Tournament outcome prediction model with Elo, Bradley–Terry and Monte Carlo simulation.', '2023–2025 backtest with 65.4 % accuracy; 152 tests.'],
+      en: ['Tournament outcome prediction model with Elo, Bradley–Terry and Monte Carlo simulation.', '2023–2025 backtest with 65.4% accuracy; 152 tests.'],
     },
     skills: ['python', 'sklearn', 'duckdb'],
     project: 'lol-worlds-predictor',
@@ -175,7 +175,7 @@ export const cvProjects: CvEntry[] = [
     org: { es: 'Node.js, Ollama, Qwen3 8B', en: 'Node.js, Ollama, Qwen3 8B' },
     bullets: {
       es: ['Bot de WhatsApp con recordatorios, resumen diario y conversación con un modelo ejecutado en local; proveedor y modelo configurables.', 'Rendimiento medido: unos 48 tokens/s, primera carga de 9 a 18 s y unos 5,3 GB de VRAM.'],
-      en: ['WhatsApp bot with reminders, a daily summary and conversation with a locally run model; configurable provider and model.', 'Measured performance: about 48 tokens/s, 9 to 18 s first load and about 5.3 GB of VRAM.'],
+      en: ['WhatsApp bot with reminders, a daily summary and conversation with a locally run model; configurable provider and model.', 'Measured performance: about 48 tokens/s, a first load of 9–18 s and about 5.3 GB of VRAM.'],
     },
     skills: ['agentes', 'node', 'ollama', 'qwen'],
   },
