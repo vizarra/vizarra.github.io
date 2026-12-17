@@ -28,6 +28,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 
   <section id="proyectos" class="section" aria-labelledby="h-proyectos">
     <h2 id="h-proyectos" class="section-title">{t.projects} <span class="count mono" aria-hidden="true">{projects.length}</span></h2>
+    <p class="section-note projects-note">{t.projectsNote}</p>
     <div class="rows">
       {projects.map((p, i) => <ProjectRow project={p} lang={lang} index={i} />)}
     </div>

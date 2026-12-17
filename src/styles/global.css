@@ -223,6 +223,8 @@ main { overflow-x: clip; }
 .back a:hover { text-decoration: underline; }
 .project-head { max-width: 50rem; display: flex; flex-direction: column; gap: var(--sp-4); }
 .project-head h1 { font-size: clamp(2.3rem, 6vw, var(--fs-3xl)); letter-spacing: -0.03em; margin: 0; }
+/* Contexto del caso (POR-3): personal o de trabajo y rol */
+.project-context { margin: 0; font-size: var(--fs-s); font-weight: 600; color: var(--accent); }
 .project-head .pitch { margin: 0; }
 .project-head .actions { margin-top: var(--sp-2); }
 .figures--wide { max-width: 50rem; gap: var(--sp-5) var(--sp-8); margin: var(--sp-7) 0 0; padding: var(--sp-6) 0; border-block: 1px solid var(--border); }
@@ -384,6 +386,7 @@ main { overflow-x: clip; }
 .card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--panel-radius); box-shadow: var(--card-shadow); }
 .panel { padding: clamp(var(--sp-5), 3vw, var(--sp-6)); }
 #h-proyectos { margin-bottom: 0; }
+.projects-note { margin: var(--sp-2) 0 0; }
 .row.card { padding: clamp(var(--sp-4), 2.5vw, var(--sp-6)); overflow: clip; transition: translate 0.2s ease, box-shadow 0.2s ease; }
 .project.card { padding: clamp(var(--sp-5), 3vw, var(--sp-7)); margin-top: var(--sp-6); }
 .not-found.card { margin-top: var(--sp-7); }
