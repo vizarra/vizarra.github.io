@@ -183,7 +183,7 @@ main { overflow-x: clip; }
 .plate img { object-fit: contain; }
 
 .split { display: grid; grid-template-columns: minmax(12rem, 1fr) 2.4fr; gap: 1rem 3rem; align-items: baseline; }
-.about { margin: 0; font-size: var(--fs-m); max-width: 44rem; }
+.about { margin: 0; font-size: var(--fs-m); max-width: 38rem; }  /* ≤ 80 caracteres por línea (unos 75) */
 
 .skills { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin: 0; }
 .skill-group { border-top: 1px solid var(--border); padding-top: 0.9rem; }
