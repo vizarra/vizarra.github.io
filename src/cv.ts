@@ -126,12 +126,6 @@ export const cvExperience: CvEntry[] = [
     skills: ['agentes', 'rag', 'prompt', 'llm-api', 'corpus', 'sonar', 'linux'],
   },
   {
-    title: { es: 'Coordinador', en: 'Coordinator' },
-    org: { es: 'Telefónica Tech', en: 'Telefónica Tech' },
-    when: { es: 'nov. 2025 · Jaén, presencial', en: 'Nov 2025 · Jaén, on-site' },
-    skills: [],
-  },
-  {
     title: { es: 'Programador de bases de datos (prácticas)', en: 'Database developer (internship)' },
     org: { es: 'MEDAC', en: 'MEDAC' },
     when: { es: 'mar. 2025 – jun. 2025 · Málaga, presencial', en: 'Mar 2025 – Jun 2025 · Málaga, on-site' },
@@ -161,11 +155,11 @@ export const cvExperience: CvEntry[] = [
 
 export const cvProjects: CvEntry[] = [
   {
-    title: { es: 'predictor-ml', en: 'predictor-ml' },
+    title: { es: 'lol-worlds-predictor', en: 'lol-worlds-predictor' },
     org: { es: 'Python, scikit-learn, DuckDB', en: 'Python, scikit-learn, DuckDB' },
     bullets: {
-      es: ['Modelo de predicción de resultados de torneos con Elo, Bradley–Terry y simulación Monte Carlo.', 'Backtest 2023–2025 con un 65,4 % de acierto; 152 tests.'],
-      en: ['Tournament outcome prediction model with Elo, Bradley–Terry and Monte Carlo simulation.', '2023–2025 backtest with 65.4% accuracy; 152 tests.'],
+      es: ['Modelo de predicción de resultados de torneos con Elo, Bradley–Terry y simulación Monte Carlo.', 'Backtest 2023–2025 con un 65,4 % de acierto; 311 tests.'],
+      en: ['Tournament outcome prediction model with Elo, Bradley–Terry and Monte Carlo simulation.', '2023–2025 backtest with 65.4% accuracy; 311 tests.'],
     },
     skills: ['python', 'sklearn', 'duckdb'],
     project: 'lol-worlds-predictor',
@@ -230,7 +224,7 @@ export const cvEducation: CvEntry[] = [
   {
     title: { es: 'Grado en Ingeniería Informática', en: 'Bachelor’s degree in Computer Engineering' },
     org: { es: 'UTAMED, Universidad Tecnológica Atlántico-Mediterráneo (online)', en: 'UTAMED, Universidad Tecnológica Atlántico-Mediterráneo (online)' },
-    when: { es: 'En curso', en: 'In progress' },
+    when: { es: 'sept. 2025 – actualidad', en: 'Sep 2025 – present' },
     skills: [],
   },
   {
@@ -242,7 +236,7 @@ export const cvEducation: CvEntry[] = [
   {
     title: { es: 'Cursus 42', en: '42 Cursus' },
     org: { es: '42 Fundación Telefónica', en: '42 Fundación Telefónica' },
-    when: { es: '2024 – oct. 2025', en: '2024 – Oct 2025' },
+    when: { es: 'sept. 2024 – oct. 2025', en: 'Sep 2024 – Oct 2025' },
     skills: [],
   },
   {
